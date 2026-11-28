@@ -11,7 +11,7 @@ Uma aplicação web responsiva, para computador e telemóvel, que centraliza alu
 ## Definição de Pronto
 Uma issue só está pronta quando:
 - o Pull Request foi revisto e aprovado por outro membro;
-- foi juntado à `main` e a issue foi fechada com `Closes #n` caso for feita faziadamente catalogar com `Refs #n`
+- O Pull Request foi integrado na branch `main` e a issue foi fechada com `Closes #n`, quando a tarefa estiver concluída. Se ainda forem necessários outros Pull Requests, utilizar `Refs #n`.
 - os critérios de aceitação da issue estão cumpridos;
 - funciona localmente, seguindo o README;
 - usar apenas dados fictícios;
