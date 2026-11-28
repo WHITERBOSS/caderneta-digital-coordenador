@@ -74,7 +74,18 @@ Justificação: como a sprint dura 4 dias, os tempos foram reduzidos proporciona
 
 
 ## Como combinamos o Scrum e o Kanban
-(a preencher: o que vem do Scrum, o que vem do Kanban e como as medidas de fluxo apoiam a reunião diária e a retrospectiva)
+
+Utilizamos o Scrum para organizar o desenvolvimento da Caderneta Digital em sprints de duração fixa, com planeamento, reuniões diárias, revisão e retrospectiva.
+Combinamos esta organização com o Kanban através do quadro GitHub Projects, onde cada tarefa é representada por uma issue e passa pelas seguintes colunas: Lista do produto, Sprint Actual, Em curso, Em revisão e Concluído.
+O quadro permite acompanhar o estado de cada tarefa, identificar bloqueios e evitar que demasiadas actividades sejam iniciadas ao mesmo tempo.
+Durante a reunião diária, verificamos o que foi concluído, o que está em curso e se existem impedimentos. Na retrospectiva, analisamos o funcionamento do fluxo de trabalho, identificando atrasos, tarefas acumuladas e possíveis melhorias para a sprint seguinte.
+
+As principais medidas de fluxo que acompanhamos são:
+- **Trabalho em curso (WIP):** quantidade de tarefas que estão a ser desenvolvidas simultaneamente.
+- **Tempo de ciclo:** tempo entre o início de uma tarefa e a sua conclusão.
+- **Tarefas concluídas:** quantidade de tarefas finalizadas durante a sprint.
+
+Desta forma, o Scrum ajuda-nos a organizar o trabalho e o Kanban permite visualizar e melhorar continuamente o fluxo das tarefas.
 
 ## Ferramentas
 - Git e GitHub: controlo de versões, ramos, Pull Requests e revisão de código.
