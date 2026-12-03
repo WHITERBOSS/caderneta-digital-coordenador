@@ -56,7 +56,7 @@
 
 | Membro | Contribuição realizada (código, testes ou documentação) | Pull Request revisto |
 |---|---|---|
-| Orlando Cumandala | Issue #18 e diagrama de casos de uso (PR #<n>, <em revisão / juntado em dd/mm>) | Nenhum até ao momento |
+| Orlando Cumandala | Issue #18 e diagrama de casos de uso (PR #20, juntado em 02/12/2026, depois do fim da sprint) | Nenhum até ao momento |
 | Augusto Nangayafina | A preencher | A preencher |
 | Sabino Gaspar | A preencher | A preencher |
 
