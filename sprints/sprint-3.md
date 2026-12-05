@@ -28,7 +28,10 @@
   - Vou fazer: concluir as issues #24, #25 e #26 em 05/12, por PR com revisão de outro membro.
   - Impedimentos: o Product Owner está indisponível; as issues #15, #16 e #17 aguardam a sua entrada.
 - **Augusto Nangayafina:** A preencher.
-- **Sabino Gaspar:** A preencher.
+- **Sabino Gaspar:**
+  - Fiz: concluí o trabalho correspondente às issues #15, #16 e #17, cujos Pull Requests já tinham sido aprovados e integrados.
+  - Vou fazer: regularizar o fecho das issues #15, #16 e #17 no GitHub e acompanhar o progresso das restantes actividades da Sprint 3.
+  - Impedimentos: atraso no registo e fecho administrativo das issues no GitHub.
 
 ### Dia 4 — 05/12/2026
 - A preencher no próprio dia.
@@ -53,7 +56,7 @@
 |---|---|---|
 | Orlando Cumandala | Issue #18 e diagrama de casos de uso (PR #20, juntado em 02/12/2026) | A preencher |
 | Augusto Nangayafina | A preencher | A preencher |
-| Sabino Gaspar | A preencher | A preencher |
+| Sabino Gaspar | Conclusão das issues #15, #16 e #17: identificação dos actores e perfis, definição dos requisitos e criação das histórias de utilizador e critérios de aceitação. Pull Requests aprovados e integrados. | A preencher |
 
 ## 6. Medidas de Fluxo
 
