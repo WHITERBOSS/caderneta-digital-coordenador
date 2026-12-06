@@ -13,7 +13,10 @@
 ## 2. Reuniões Diárias
 
 ### Dia 1 — 06/12/2026
-- Registo a preencher.
+- **Sabino Gaspar (Product Owner):**
+  - Fiz: analisei o Product Backlog, acompanhei as issues pendentes da Sprint 3 (#24, #25 e #26) e alinhei com a equipa as prioridades e os resultados esperados para a Sprint 4.
+  - Vou fazer: acompanhar o progresso das tarefas, esclarecer dúvidas sobre os requisitos e validar os artefactos entregues de acordo com os critérios de aceitação.
+  - Impedimentos: necessidade de concluir as tarefas transitadas da Sprint 3.
 
 ### Dia 2 — 07/12/2026
 - Registo a preencher.
