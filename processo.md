@@ -102,7 +102,12 @@ Desta forma, o Scrum ajuda-nos a organizar o trabalho em ciclos curtos, enquanto
 
 - **Git e GitHub:** controlo de versões, criação de ramos, Pull Requests e revisão de código.
 - **GitHub Projects:** organização do quadro Kanban, gestão das tarefas e acompanhamento das sprints.
+- **HTML e CSS:** estruturação e estilização responsiva da interface web para utilização em computadores e telemóveis.
+- **PHP (puro):** lógica de servidor e processamento das operações da aplicação web.
+- **PostgreSQL:** sistema de gestão de base de dados relacional para armazenamento persistente e estruturado dos dados da aplicação (utilizando apenas dados fictícios).
+- **PDO (`PHP Data Objects`):** extensão nativa do PHP para ligação ao PostgreSQL e execução segura de consultas por meio de *prepared statements*, sem necessidade de ORM externo.
 - **WhatsApp:** comunicação entre os membros do grupo e envio das demonstrações ao coordenador de turno.
+- **Inteligência Artificial:** ferramenta de apoio ao desenvolvimento e à elaboração da documentação, respeitando as regras de utilização definidas neste documento.
 - **Inteligência Artificial:** ferramenta de apoio ao desenvolvimento e à elaboração da documentação, respeitando as regras de utilização definidas neste documento.
 
 Qualquer ferramenta adicional só será incluída neste documento depois de estar funcional, ser utilizada pelos membros do grupo e possuir evidências da sua utilização no relatório.
