@@ -17,7 +17,11 @@ Turma: EINF5_T3 · Grupo: G_
 - Aplicação publicada: (---------)
 
 ## Documentação técnica
-(Como instalar e executar a aplicação localmente.)
+(Como instalar e executar a aplicação localmente.) // por enquanto
+
+A aplicação ainda não foi implementada no repositório (não existe ainda código executável da aplicação).
+
+A solução será desenvolvida em **PHP (puro)** com base de dados relacional **PostgreSQL** e acesso via **PDO** (*prepared statements*), para execução em ambiente local (servidor web com PHP e extensões `pdo` e `pdo_pgsql` ativas, em conjunto com o PostgreSQL). O modelo inicial de dados encontra-se documentado em `docs/modelo-de-dados.md`.
 
 ## Manual do utilizador
 (Instruções de acesso, perfis e utilização da aplicação.)
