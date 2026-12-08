@@ -22,7 +22,14 @@
 - Registo a preencher.
 
 ### Dia 3 — 08/12/2026
-- Registo a preencher.
+**Orlando Cumandala:**
+  - Fiz:
+    - completei a secção «Ferramentas» do `processo.md` (PR #<28>, `Closes #24`);
+    - actualizei o README com a documentação técnica (PR #<31>, `Closes #26`).
+    - submeti o modelo de dados (PR #<29> , `Closes #25`)
+ 
+  - Vou fazer:preparação do ambiente para desenvolvimento
+  - Impedimentos: nenhum
 
 ### Dia 4 — 09/12/2026
 - Registo a preencher.
@@ -43,11 +50,13 @@
 
 ## 5. Contribuições e Revisões
 
+
+
 | Membro | Contribuição realizada (código, testes ou documentação) | Pull Request revisto |
 |---|---|---|
-| Orlando Cumandala | A preencher | A preencher |
+| Orlando Cumandala | Atualização da secção «Ferramentas» no `processo.md` (PR #28), documentação técnica no `README.md` (PR #31) e submissão do modelo de dados (PR #29) nenhum |
 | Augusto Nangayafina | A preencher | A preencher |
-| Sabino Gaspar | A preencher | A preencher |
+| Sabino Gaspar |----------------- | PR #28, PR #29 e PR #31 (revisão e aprovação dos PRs do Orlando) |
 
 ## 6. Medidas de Fluxo
 - **WIP máximo atingido:** A calcular no fecho.
