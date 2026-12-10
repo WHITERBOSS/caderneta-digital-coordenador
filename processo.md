@@ -9,7 +9,7 @@ Este documento constitui o acordo de trabalho do grupo. Descreve como trabalhamo
 
 ## Objectivo do Produto
 
-Desenvolver uma aplicação web responsiva, adaptada a computadores e telemóveis, que centralize as informações sobre alunos, turmas, ocorrências e medidas disciplinares aplicadas. O sistema permitirá ao coordenador de turno registar, acompanhar e consultar cada caso num único local.
+Desenvolver uma aplicação web responsiva, adaptada a computadores e telemóveis, que centralize as informações sobre alunos, turmas, ocorrências e medidas disciplinares aplicadas. O sistema permitirá ao coordenador de turno registar, acompanhar e consultar cada caso num único local, mesmo quando não há ligação à internet.
 
 ## Definição de Pronto
 
@@ -90,32 +90,27 @@ O quadro permite acompanhar o estado de cada tarefa, identificar bloqueios e evi
 
 Durante a reunião diária, verificamos o que foi concluído, o que está em curso e se existem impedimentos. Na retrospectiva, analisamos o funcionamento do fluxo de trabalho, identificando atrasos, tarefas acumuladas e possíveis melhorias para a sprint seguinte.
 
-As principais medidas de fluxo que acompanhamos são:
+No fim de cada sprint, calculamos a partir do quadro quatro medidas de fluxo, registadas no ficheiro da sprint:
 
-- **Trabalho em curso (WIP):** quantidade de tarefas que estão a ser desenvolvidas simultaneamente. É acompanhado através da coluna «Em curso», respeitando o limite máximo de quatro tarefas.
-- **Tempo de ciclo:** tempo decorrido entre o início de uma tarefa e a sua conclusão. É acompanhado através das datas de início e conclusão das issues.
-- **Tarefas concluídas:** quantidade de tarefas finalizadas durante a sprint, permitindo avaliar o volume de trabalho concluído.
+- **Trabalho em curso (WIP):** quantidade de tarefas que estão a ser desenvolvidas simultaneamente. É acompanhado através da coluna «Em curso», respeitando o limite máximo de quatro tarefas. Registamos o máximo atingido na sprint.
+- **Débito:** quantidade de tarefas concluídas durante a sprint, que permite avaliar o volume de trabalho finalizado.
+- **Idade do item mais antigo em curso:** há quantos dias a tarefa mais antiga ainda não concluída foi iniciada. Serve para detectar tarefas paradas.
+- **Tempo de ciclo:** tempo decorrido entre o início de uma tarefa e a sua conclusão, medido em três issues concluídas, através das datas de início e conclusão.
 
 Desta forma, o Scrum ajuda-nos a organizar o trabalho em ciclos curtos, enquanto o Kanban permite visualizar, acompanhar e melhorar continuamente o fluxo das tarefas.
 
 ## Ferramentas
-## Ferramentas
 
 - **Git e GitHub:** controlo de versões, criação de ramos, Pull Requests e revisão de código.
 - **GitHub Projects:** organização do quadro Kanban, gestão das tarefas e acompanhamento das sprints.
-- **HTML e CSS:** estruturação e estilização responsiva da interface web para utilização em computadores e telemóveis.
-- **JavaScript:** implementação de funcionalidades interactivas na interface, validação de formulários e melhoria da experiência do utilizador.
-- **PHP (puro):** lógica de servidor e processamento das operações da aplicação web.
-- **PostgreSQL:** sistema de gestão de base de dados relacional para armazenamento persistente e estruturado dos dados da aplicação, utilizando exclusivamente dados fictícios.
-- **PDO (PHP Data Objects):** extensão do PHP para ligação ao PostgreSQL e execução segura de consultas através de *prepared statements*, sem necessidade de ORM externo.
+- **Node.js e npm:** ambiente de execução e gestão das dependências da aplicação.
+- **Next.js (React):** framework web para construir a interface responsiva e as páginas da aplicação, para computadores e telemóveis.
+- **Supabase (PostgreSQL):** base de dados relacional online, autenticação por palavra-passe e controlo de acesso por perfil (RLS), utilizando exclusivamente dados fictícios.
+- **IndexedDB com Dexie:** base de dados local no navegador, que permite usar a aplicação sem internet e sincronizar com o Supabase quando a ligação regressa.
 - **Visual Studio Code:** editor de código utilizado no desenvolvimento e organização dos ficheiros da aplicação.
-- **pgAdmin 4:** ferramenta de administração do PostgreSQL, utilizada para gerir a base de dados, executar consultas SQL e verificar os dados armazenados.
-- **Servidor integrado do PHP:** utilizado para executar e testar localmente a aplicação durante o desenvolvimento.
-- **Navegador web:** utilizado para aceder à aplicação, testar as funcionalidades e verificar a adaptação da interface a diferentes tamanhos de ecrã.
+- **Navegador web:** utilizado para aceder à aplicação, testar as funcionalidades, simular o modo offline e verificar a adaptação da interface a diferentes tamanhos de ecrã.
 - **WhatsApp:** comunicação entre os membros do grupo e envio das demonstrações ao coordenador de turno.
-- **Inteligência Artificial:** ferramenta de apoio ao desenvolvimento e à elaboração da documentação, respeitando as regras de utilização definidas neste documento.
-
-Qualquer ferramenta adicional só será incluída neste documento depois de estar funcional, ser utilizada pelos membros do grupo e possuir evidências da sua utilização no relatório.
+- **Inteligência Artificial (Claude):** ferramenta de apoio ao desenvolvimento e à elaboração da documentação, respeitando as regras de utilização definidas neste documento.
 
 Qualquer ferramenta adicional só será incluída neste documento depois de estar funcional, ser utilizada pelos membros do grupo e possuir evidências da sua utilização no relatório.
 
@@ -126,6 +121,7 @@ Esta secção será preenchida após a leitura e análise do artigo de Ahmad, Ma
 ## Regras de utilização da Inteligência Artificial
 
 - As informações fornecidas pela Inteligência Artificial devem ser verificadas através de fontes oficiais, como o Scrum Guide, o Kanban Guide e a documentação do GitHub.
-- A utilização da Inteligência Artificial deve ser indicada no relatório, identificando a ferramenta utilizada, a finalidade e a parte do trabalho em que foi aplicada.
+- O código gerado com apoio da Inteligência Artificial deve ser executado e testado localmente por quem o integra e revisto por outro membro, num Pull Request, antes de ser integrado na `main`.
+- A utilização da Inteligência Artificial deve ser indicada no relatório e no ficheiro da sprint, identificando a ferramenta utilizada, a finalidade e a parte do trabalho em que foi aplicada.
 - Cada membro deve conseguir explicar individualmente qualquer parte do código e da documentação do projecto.
 - O trabalho deve ser realizado e compreendido pelos membros do grupo. As issues, os ramos, as revisões e os registos das sprints devem ser criados e mantidos pelos próprios membros, ficando devidamente registados no GitHub.
