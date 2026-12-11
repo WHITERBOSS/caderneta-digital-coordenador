@@ -1,3 +1,38 @@
+-- Para recomeçar do zero (APAGA todos os dados destas tabelas), retire o "--":
+ --TRUNCATE medida_disciplinar, ocorrencia_aluno, ocorrencia, aluno, turma CASCADE;
+
+CREATE TABLE IF NOT EXISTS curso (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  nome text NOT NULL UNIQUE,
+  area text NOT NULL
+);
+ALTER TABLE curso ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS curso_leitura ON curso;
+CREATE POLICY curso_leitura ON curso FOR SELECT TO authenticated USING (true);
+GRANT SELECT ON curso TO authenticated;
+
+INSERT INTO curso (nome, area) VALUES
+
+-- Técnico-Profissional
+('Informática', 'Técnico-Profissional'),
+('Gestão de Sistemas Informáticos', 'Técnico-Profissional'),
+('Eletrónica', 'Técnico-Profissional'),
+('Eletricidade', 'Técnico-Profissional'),
+('Telecomunicações', 'Técnico-Profissional'),
+('Mecatrónica', 'Técnico-Profissional'),
+
+-- Industrial
+('Construção Civil', 'Industrial'),
+('Mecânica', 'Industrial'),
+('Química Industrial', 'Industrial'),
+('Desenhador Projetista', 'Industrial'),
+('Geologia e Minas', 'Industrial')
+
+ON CONFLICT (nome) DO NOTHING;
+
+-- Remove cursos de outras áreas, caso já tenham sido inseridos
+DELETE FROM curso WHERE area NOT IN ('Técnico-Profissional', 'Industrial');
+
 DO $$
 DECLARE
   v_coord_id uuid;
@@ -13,38 +48,39 @@ DECLARE
 
   v_o1 uuid; v_o2 uuid; v_o3 uuid; v_o4 uuid; v_o5 uuid; v_o6 uuid;
 BEGIN
-  SELECT id INTO v_coord_id FROM perfil WHERE perfil = 'coordenador' LIMIT 1;
+  SELECT id INTO v_coord_id FROM perfil WHERE perfil IN ('coordenador', 'admin')
+    ORDER BY (perfil = 'coordenador') DESC LIMIT 1;
 
   INSERT INTO turma (id, nome, curso, classe, turno) VALUES
-    (gen_random_uuid(), 'EINF5-M1', 'Engenharia Informática', '5.º Ano', 'Manhã'),
-    (gen_random_uuid(), 'EINF3-T2', 'Engenharia Informática', '3.º Ano', 'Tarde'),
-    (gen_random_uuid(), 'ETEL2-M1', 'Engenharia de Telecomunicações', '2.º Ano', 'Manhã'),
-    (gen_random_uuid(), 'EQUI4-T1', 'Engenharia Química', '4.º Ano', 'Tarde'),
-    (gen_random_uuid(), 'EMEC1-M2', 'Engenharia Mecânica', '1.º Ano', 'Manhã'),
-    (gen_random_uuid(), 'ECIV3-N1', 'Engenharia Civil', '3.º Ano', 'Noite');
+    (gen_random_uuid(), 'INF13-M1', 'Informática', '13.ª Classe', 'Manhã'),
+    (gen_random_uuid(), 'INF11-T2', 'Informática', '11.ª Classe', 'Tarde'),
+    (gen_random_uuid(), 'TEL10-M1', 'Telecomunicações', '10.ª Classe', 'Manhã'),
+    (gen_random_uuid(), 'QUI12-T1', 'Química Industrial', '12.ª Classe', 'Tarde'),
+    (gen_random_uuid(), 'MEC10-M2', 'Mecânica', '10.ª Classe', 'Manhã'),
+    (gen_random_uuid(), 'CC11-N1', 'Construção Civil', '11.ª Classe', 'Noite');
 
-  SELECT id INTO v_t_einf5 FROM turma WHERE nome = 'EINF5-M1' LIMIT 1;
-  SELECT id INTO v_t_einf3 FROM turma WHERE nome = 'EINF3-T2' LIMIT 1;
-  SELECT id INTO v_t_etel2 FROM turma WHERE nome = 'ETEL2-M1' LIMIT 1;
-  SELECT id INTO v_t_equi4 FROM turma WHERE nome = 'EQUI4-T1' LIMIT 1;
-  SELECT id INTO v_t_emec1 FROM turma WHERE nome = 'EMEC1-M2' LIMIT 1;
-  SELECT id INTO v_t_eciv3 FROM turma WHERE nome = 'ECIV3-N1' LIMIT 1;
+  SELECT id INTO v_t_einf5 FROM turma WHERE nome = 'INF13-M1' LIMIT 1;
+  SELECT id INTO v_t_einf3 FROM turma WHERE nome = 'INF11-T2' LIMIT 1;
+  SELECT id INTO v_t_etel2 FROM turma WHERE nome = 'TEL10-M1' LIMIT 1;
+  SELECT id INTO v_t_equi4 FROM turma WHERE nome = 'QUI12-T1' LIMIT 1;
+  SELECT id INTO v_t_emec1 FROM turma WHERE nome = 'MEC10-M2' LIMIT 1;
+  SELECT id INTO v_t_eciv3 FROM turma WHERE nome = 'CC11-N1' LIMIT 1;
 
   INSERT INTO aluno (id, turma_id, numero_processo, nome, data_nascimento) VALUES
-    (gen_random_uuid(), v_t_einf5, '20240101', 'Mateus Domingos António', '2003-04-15'),
-    (gen_random_uuid(), v_t_einf5, '20240102', 'Helena Sofia Tchissola', '2004-08-22'),
-    (gen_random_uuid(), v_t_einf5, '20240103', 'Edson Manuel Zua', '2003-12-09'),
-    (gen_random_uuid(), v_t_einf3, '20240201', 'Carlos Alberto Ngola', '2005-01-10'),
-    (gen_random_uuid(), v_t_einf3, '20240202', 'Beatriz Manuel Kiala', '2005-06-30'),
-    (gen_random_uuid(), v_t_einf3, '20240203', 'Wilson Sebastião Cafala', '2004-09-14'),
-    (gen_random_uuid(), v_t_etel2, '20240301', 'Joaquim Pedro Cassinda', '2006-11-05'),
-    (gen_random_uuid(), v_t_etel2, '20240302', 'Filomena Rosa Bumba', '2006-03-19'),
-    (gen_random_uuid(), v_t_equi4, '20240401', 'António José Muxima', '2004-02-27'),
-    (gen_random_uuid(), v_t_equi4, '20240402', 'Miriam Luzia Dala', '2004-07-11'),
-    (gen_random_uuid(), v_t_emec1, '20240501', 'Cláudio Fernando Quiala', '2007-05-03'),
-    (gen_random_uuid(), v_t_emec1, '20240502', 'Tatiana Isabel Nzinga', '2007-10-18'),
-    (gen_random_uuid(), v_t_eciv3, '20240601', 'Domingos Paulo Vunge', '2002-08-25'),
-    (gen_random_uuid(), v_t_eciv3, '20240602', 'Sónia Patrícia Lombe', '2003-01-29');
+    (gen_random_uuid(), v_t_einf5, '20240101', 'Mateus Domingos António', '2008-04-15'),
+    (gen_random_uuid(), v_t_einf5, '20240102', 'Helena Sofia Tchissola', '2009-08-22'),
+    (gen_random_uuid(), v_t_einf5, '20240103', 'Edson Manuel Zua', '2008-12-09'),
+    (gen_random_uuid(), v_t_einf3, '20240201', 'Carlos Alberto Ngola', '2010-01-10'),
+    (gen_random_uuid(), v_t_einf3, '20240202', 'Beatriz Manuel Kiala', '2010-06-30'),
+    (gen_random_uuid(), v_t_einf3, '20240203', 'Wilson Sebastião Cafala', '2009-09-14'),
+    (gen_random_uuid(), v_t_etel2, '20240301', 'Joaquim Pedro Cassinda', '2010-11-05'),
+    (gen_random_uuid(), v_t_etel2, '20240302', 'Filomena Rosa Bumba', '2010-03-19'),
+    (gen_random_uuid(), v_t_equi4, '20240401', 'António José Muxima', '2009-02-27'),
+    (gen_random_uuid(), v_t_equi4, '20240402', 'Miriam Luzia Dala', '2009-07-11'),
+    (gen_random_uuid(), v_t_emec1, '20240501', 'Cláudio Fernando Quiala', '2011-05-03'),
+    (gen_random_uuid(), v_t_emec1, '20240502', 'Tatiana Isabel Nzinga', '2011-10-18'),
+    (gen_random_uuid(), v_t_eciv3, '20240601', 'Domingos Paulo Vunge', '2007-08-25'),
+    (gen_random_uuid(), v_t_eciv3, '20240602', 'Sónia Patrícia Lombe', '2008-01-29');
 
   SELECT id INTO v_a1  FROM aluno WHERE numero_processo = '20240101' LIMIT 1;
   SELECT id INTO v_a2  FROM aluno WHERE numero_processo = '20240102' LIMIT 1;
@@ -86,7 +122,8 @@ BEGIN
     (v_o5, v_a11),
     (v_o5, v_a12),
     (v_o5, v_a6),
-    (v_o6, v_a13);
+    (v_o6, v_a13)
+ON CONFLICT DO NOTHING;
 
   INSERT INTO medida_disciplinar (id, ocorrencia_id, aluno_id, descricao, status) VALUES
     (gen_random_uuid(), v_o1, v_a1, 'Advertência oral registada na caderneta do turno.', 'cumprida'),
@@ -96,5 +133,4 @@ BEGIN
     (gen_random_uuid(), v_o4, v_a9, 'Suspensão temporária de acesso às aulas práticas até apresentação de EPI.', 'em_cumprimento'),
     (gen_random_uuid(), v_o5, v_a11, 'Anulação da prova parcelar e encaminhamento ao conselho pedagógico.', 'pendente'),
     (gen_random_uuid(), v_o6, v_a13, 'Notificação ao encarregado de educação e registo de falta disciplinar.', 'cumprida');
-
 END $$;
