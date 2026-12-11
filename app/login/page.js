@@ -1,39 +1,83 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { supabase } from '../../lib/supabase';
+import { getModo, setModo } from '../../lib/modo';
+import { criarLocal, entrarLocal, garantirAdmin, ADMIN_LOCAL } from '../../lib/local';
+
+function traduzir(msg = '') {
+  if (/invalid login/i.test(msg)) return 'E-mail ou palavra-passe incorrectos.';
+  if (/not confirmed/i.test(msg)) return 'E-mail por confirmar. Confirme-o, ou desactive «Confirm email» no Supabase, ou use o modo offline.';
+  if (/rate limit/i.test(msg)) return 'Limite de e-mails do Supabase atingido. Espere uma hora, desactive «Confirm email» ou crie o utilizador no painel do Supabase.';
+  if (/database error/i.test(msg)) return 'O Supabase não conseguiu criar o perfil. Execute o supabase/schema.sql completo no SQL Editor.';
+  if (/api key|fetch/i.test(msg)) return 'Não foi possível contactar o Supabase. Verifique o .env.local ou use o modo offline.';
+  return msg;
+}
 
 export default function Login() {
   const router = useRouter();
+  const [modo, setModoUi] = useState('online');
   const [criar, setCriar] = useState(false);
   const [erro, setErro] = useState('');
   const [aviso, setAviso] = useState('');
+
+  useEffect(() => {
+    const m = getModo();
+    setModoUi(m);
+    if (m === 'offline') garantirAdmin();
+  }, []);
+
+  function mudar(m) { setModo(m); location.reload(); }
 
   async function entrar(e) {
     e.preventDefault();
     setErro(''); setAviso('');
     const d = new FormData(e.target);
-    const cred = { email: d.get('email'), password: d.get('senha') };
-    if (!navigator.onLine) return setErro('Sem internet. A primeira entrada precisa de ligação; depois a aplicação funciona offline.');
+    const email = d.get('email'), senha = d.get('senha');
+
+    if (modo === 'offline') {
+      try {
+        if (criar) await criarLocal(email, senha, d.get('perfil') || 'coordenador');
+        const s = await entrarLocal(email, senha);
+        if (!s) return setErro('E-mail ou palavra-passe incorrectos.');
+        router.replace('/');
+      } catch (x) { setErro(x.message); }
+      return;
+    }
+
+    if (!navigator.onLine) return setErro('Sem internet. Passe para o modo offline para entrar sem rede.');
+    const cred = { email, password: senha };
     const { data, error } = criar ? await supabase.auth.signUp(cred) : await supabase.auth.signInWithPassword(cred);
-    if (error) return setErro(criar ? 'Não foi possível criar a conta. Use um e-mail válido e uma palavra-passe com 6 ou mais caracteres.' : 'E-mail ou palavra-passe incorrectos. Verifique os dados e tente de novo.');
+    if (error) return setErro(traduzir(error.message));
     if (!data.session) return setAviso('Conta criada. Confirme o e-mail e entre em seguida.');
     router.replace('/');
   }
 
   return (
-    <main style={{ maxWidth: 420 }}>
+    <main style={{ maxWidth: 440 }}>
       <h1>Caderneta Digital do Coordenador de Turno</h1>
+      <p className="estado" role="status">
+        Modo actual: <b className={modo === 'online' ? '' : 'off'}>{modo === 'online' ? 'Online (Supabase)' : 'Só offline (local)'}</b>{' '}
+        <button type="button" className="s" onClick={() => mudar(modo === 'online' ? 'offline' : 'online')}>
+          Passar para {modo === 'online' ? 'offline' : 'online'}
+        </button>
+      </p>
       <form onSubmit={entrar} className="cartao" style={{ marginTop: '1rem' }}>
         <h2>{criar ? 'Criar conta' : 'Iniciar sessão'}</h2>
         <label className="f">E-mail<input name="email" type="email" required autoComplete="email" /></label>
         <label className="f" style={{ marginTop: '.75rem' }}>Palavra-passe
           <input name="senha" type="password" required minLength={6} autoComplete={criar ? 'new-password' : 'current-password'} />
         </label>
+        {criar && modo === 'offline' && (
+          <label className="f" style={{ marginTop: '.75rem' }}>Perfil (só para testes)
+            <select name="perfil"><option value="coordenador">Coordenador</option><option value="direcao">Direcção</option><option value="admin">Administrador</option></select>
+          </label>
+        )}
         {erro && <p className="erro" role="alert">{erro}</p>}
         {aviso && <p className="meta" role="status">{aviso}</p>}
         <button className="p" type="submit">{criar ? 'Criar conta' : 'Iniciar sessão'}</button>
         <p><button type="button" className="s" onClick={() => setCriar(!criar)}>{criar ? 'Já tenho conta' : 'Criar conta nova'}</button></p>
+        {modo === 'offline' && <p className="meta">Modo offline Ligado.</p>}
       </form>
     </main>
   );
