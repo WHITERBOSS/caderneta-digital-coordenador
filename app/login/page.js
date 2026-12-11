@@ -54,16 +54,20 @@ export default function Login() {
   }
 
   return (
-    <main style={{ maxWidth: 440 }}>
-      <h1>Caderneta Digital do Coordenador de Turno</h1>
-      <p className="estado" role="status">
-        Modo actual: <b className={modo === 'online' ? '' : 'off'}>{modo === 'online' ? 'Online (Supabase)' : 'Só offline (local)'}</b>{' '}
-        <button type="button" className="s" onClick={() => mudar(modo === 'online' ? 'offline' : 'online')}>
-          Passar para {modo === 'online' ? 'offline' : 'online'}
-        </button>
-      </p>
-      <form onSubmit={entrar} className="cartao" style={{ marginTop: '1rem' }}>
-        <h2>{criar ? 'Criar conta' : 'Iniciar sessão'}</h2>
+    <>
+    <header className="barra">
+      <div className="marca">Caderneta <span>Digital</span></div>
+      <div className="estado" role="status">
+        <b className={modo === 'online' ? '' : 'off'}>{modo === 'online' ? 'Online' : 'Só offline'}</b>{' '}
+        <button type="button" className="s" onClick={() => mudar(modo === 'online' ? 'offline' : 'online')}>Passar para {modo === 'online' ? 'offline' : 'online'}</button>
+      </div>
+    </header>
+    <main className="acesso">
+      <form onSubmit={entrar} className="cartao">
+        <div className="separadores">
+          {[[false, 'Iniciar sessão'], [true, 'Criar conta']].map(([v, t]) => <button key={t} type="button" aria-pressed={criar === v} onClick={() => { setCriar(v); setErro(''); setAviso(''); }}>{t}</button>)}
+        </div>
+        <h1 style={{ marginBottom: '1rem' }}>{criar ? 'Criar conta' : 'Bem-vindo'}</h1>
         <label className="f">E-mail<input name="email" type="email" required autoComplete="email" /></label>
         <label className="f" style={{ marginTop: '.75rem' }}>Palavra-passe
           <input name="senha" type="password" required minLength={6} autoComplete={criar ? 'new-password' : 'current-password'} />
@@ -76,9 +80,8 @@ export default function Login() {
         {erro && <p className="erro" role="alert">{erro}</p>}
         {aviso && <p className="meta" role="status">{aviso}</p>}
         <button className="p" type="submit">{criar ? 'Criar conta' : 'Iniciar sessão'}</button>
-        <p><button type="button" className="s" onClick={() => setCriar(!criar)}>{criar ? 'Já tenho conta' : 'Criar conta nova'}</button></p>
-        {modo === 'offline' && <p className="meta">Modo offline Ligado.</p>}
       </form>
     </main>
+    </>
   );
 }
