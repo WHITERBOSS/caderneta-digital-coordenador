@@ -1,33 +1,21 @@
 # Caderneta Digital do Coordenador de Turno
 
-Aplicação web responsiva para apoiar o coordenador de turno de uma instituição de ensino médio técnico-profissional na gestão de alunos, ocorrências e medidas.
+Next.js + Supabase (online) + IndexedDB/Dexie (offline).
 
-Engenharia de Software I · ISPTEC · 2026/2027
-Turma: EINF5_T3 · Grupo: G_
+## Instalar e executar
+1. Crie um projecto em supabase.com e execute `supabase/schema.sql` no SQL Editor.
+2. Copie `.env.example` para `.env.local` e preencha o URL e a chave `anon`.
+3. `npm install`
+4. Desenvolvimento: `npm run dev` · Offline completo: `npm run build && npm start`
+5. Abra http://localhost:3000, crie conta e entre (ligado à internet).
 
-## Membros
-| Nome | Nº | GitHub | Responsabilidade |
-| Orlando Cumandala | 20240303 | [WHITERBOSS](https://github.com/WHITERBOSS) | Scrum Master e Developer |
-| Augusto Nangayafina | 20242970 | [N4ngasCoder](https://github.com/N4ngasCoder) | Developer |
-| Sabino Gaspar | 20230568 | [sabino-gaspar](https://github.com/sabino-gaspar) | Product Owner e Developer |
+## Como funciona o offline
+- A interface lê e escreve sempre na base local (IndexedDB). Cada escrita entra numa fila (`outbox`).
+- Com internet, a fila é enviada ao Supabase e as novidades do servidor são trazidas (a cada 15 s e ao voltar a rede).
+- IDs gerados no cliente (UUID) permitem criar registos offline sem conflitos. Em edições simultâneas vence a última gravação.
+- O service worker (só em produção) guarda as páginas para abrir sem rede. A primeira entrada precisa de internet.
 
-## Links
-- Quadro Kanban: https://github.com/users/WHITERBOSS/projects/1
-- Repositório: https://github.com/WHITERBOSS/caderneta-digital-coordenador
-- Aplicação publicada: (---------)
-
-## Documentação técnica
-(Como instalar e executar a aplicação localmente.) // por enquanto
-
-A aplicação ainda não foi implementada no repositório (não existe ainda código executável da aplicação).
-
-A solução será desenvolvida em **PHP (puro)** com base de dados relacional **PostgreSQL** e acesso via **PDO** (*prepared statements*), para execução em ambiente local (servidor web com PHP e extensões `pdo` e `pdo_pgsql` ativas, em conjunto com o PostgreSQL). O modelo inicial de dados encontra-se documentado em `docs/modelo-de-dados.md`.
-
-## Manual do utilizador
-(Instruções de acesso, perfis e utilização da aplicação.)
-
-## Relatório de testes
-(Resumo dos testes realizados localmente.)
-
-## Nota sobre dados
-Todos os dados de alunos, encarregados e funcionários usados neste projecto serão fictícios (Lei n.º 22/11, de 17 de Junho).
+## Perfis
+Contas novas são `coordenador`. Para `admin` ou `direcao` (só leitura):
+`update perfil set perfil = 'direcao' where id = '<uuid do utilizador>';`
+Use apenas dados fictícios (Lei n.º 22/11).
