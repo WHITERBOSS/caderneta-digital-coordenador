@@ -7,6 +7,13 @@ const F = ({ label, children }) => <label className="f">{label}{children}</label
 const Vazio = ({ children }) => <p className="vazio">{children}</p>;
 const ESTADOS = { pendente: 'Pendente', em_cumprimento: 'Em cumprimento', cumprida: 'Cumprida' };
 const data = (s) => (s ? new Date(s).toLocaleDateString('pt-PT') : '—');
+const ts = (s) => {
+  const t = Date.parse(s || '');
+  return Number.isNaN(t) ? 0 : t;
+};
+const dataMs = (o) => ts(o.data_ocorrencia || o.updated_at);
+const nomeTurma = (turmas, id) => turmas.find((t) => t.id === id)?.nome || 'Sem turma';
+const bateAluno = (a, q) => (`${a.nome} ${a.numero_processo}`).toLowerCase().includes(q.trim().toLowerCase());
 
 export function Turmas({ ro }) {
   const turmas = useLiveQuery(() => db.turma.toArray(), []) || [];
@@ -43,7 +50,7 @@ export function Alunos({ ro }) {
   const turmas = useLiveQuery(() => db.turma.toArray(), []) || [];
   const alunos = useLiveQuery(() => db.aluno.toArray(), []) || [];
   const [q, setQ] = useState('');
-  const turma = (id) => turmas.find((t) => t.id === id)?.nome || 'Sem turma';
+  const [turmaFiltro, setTurmaFiltro] = useState('');
   async function add(e) {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(e.target));
@@ -51,7 +58,7 @@ export function Alunos({ ro }) {
     await save('aluno', d);
     e.target.reset();
   }
-  const lista = alunos.filter((a) => (a.nome + a.numero_processo).toLowerCase().includes(q.toLowerCase()));
+  const lista = alunos.filter((a) => (!turmaFiltro || a.turma_id === turmaFiltro) && bateAluno(a, q));
   return (
     <>
       {!ro && (
@@ -67,9 +74,13 @@ export function Alunos({ ro }) {
         </form>
       )}
       <section className="cartao"><h2>Alunos</h2>
-        <F label="Pesquisar por nome ou processo"><input value={q} onChange={(e) => setQ(e.target.value)} /></F>
+        <div className="grelha" style={{ marginBottom: '.75rem' }}>
+          <F label="Pesquisar por nome ou processo"><input value={q} onChange={(e) => setQ(e.target.value)} /></F>
+          <F label="Filtrar por turma"><select value={turmaFiltro} onChange={(e) => setTurmaFiltro(e.target.value)}><option value="">Todas as turmas</option>{turmas.map((t) => <option key={t.id} value={t.id}>{t.nome}</option>)}</select></F>
+        </div>
+        {(q || turmaFiltro) && <p style={{ margin: '0 0 .75rem' }}><button type="button" className="s" onClick={() => { setQ(''); setTurmaFiltro(''); }}>Limpar filtros</button></p>}
         {!lista.length ? <Vazio>Nenhum aluno encontrado.</Vazio> : (
-          <ul className="l">{lista.map((a) => <li key={a.id}><h3>{a.nome}</h3><span className="meta">Processo {a.numero_processo} · {turma(a.turma_id)}</span></li>)}</ul>
+          <ul className="l">{lista.map((a) => <li key={a.id}><h3>{a.nome}</h3><span className="meta">Processo {a.numero_processo} · {nomeTurma(turmas, a.turma_id)}</span></li>)}</ul>
         )}
       </section>
     </>
@@ -77,11 +88,16 @@ export function Alunos({ ro }) {
 }
 
 export function Ocorrencias({ user, ro }) {
+  const turmas = useLiveQuery(() => db.turma.toArray(), []) || [];
   const alunos = useLiveQuery(() => db.aluno.toArray(), []) || [];
-  const ocs = useLiveQuery(() => db.ocorrencia.orderBy('updated_at').reverse().toArray(), []) || [];
+  const ocs = useLiveQuery(() => db.ocorrencia.toArray(), []) || [];
   const jn = useLiveQuery(() => db.ocorrencia_aluno.toArray(), []) || [];
   const [sel, setSel] = useState([]);
+  const [buscaAluno, setBuscaAluno] = useState('');
   const [erro, setErro] = useState('');
+  const [alunoFiltro, setAlunoFiltro] = useState('');
+  const [de, setDe] = useState('');
+  const [ate, setAte] = useState('');
   const nome = (id) => alunos.find((a) => a.id === id)?.nome || '?';
   const alternar = (id) => setSel(sel.includes(id) ? sel.filter((x) => x !== id) : [...sel, id]);
 
@@ -95,8 +111,22 @@ export function Ocorrencias({ user, ro }) {
       data_ocorrencia: new Date(d.get('data')).toISOString(),
     });
     for (const a of sel) await save('ocorrencia_aluno', { ocorrencia_id: o.id, aluno_id: a });
-    setSel([]); setErro(''); e.target.reset();
+    setSel([]); setBuscaAluno(''); setErro(''); e.target.reset();
   }
+
+  const alunosFiltrados = alunos.filter((a) => bateAluno(a, buscaAluno));
+  const inicio = de ? new Date(`${de}T00:00:00`).getTime() : null;
+  const fim = ate ? new Date(`${ate}T23:59:59.999`).getTime() : null;
+  const lista = [...ocs]
+    .filter((o) => {
+      if (alunoFiltro && !jn.some((j) => j.ocorrencia_id === o.id && j.aluno_id === alunoFiltro)) return false;
+      const t = dataMs(o);
+      if (inicio !== null && t < inicio) return false;
+      if (fim !== null && t > fim) return false;
+      return true;
+    })
+    .sort((a, b) => dataMs(b) - dataMs(a));
+
   return (
     <>
       {!ro && (
@@ -111,20 +141,49 @@ export function Ocorrencias({ user, ro }) {
           <div style={{ marginTop: '.75rem' }}><F label="Testemunhas e intervenientes"><textarea name="test" rows={2} /></F></div>
           <fieldset style={{ marginTop: '.75rem', border: '1px solid var(--linha)' }}>
             <legend>Alunos envolvidos</legend>
-            {!alunos.length && <Vazio>Registe alunos primeiro.</Vazio>}
-            <div className="grelha">{alunos.map((a) => (
-              <label key={a.id} className="chk"><input type="checkbox" checked={sel.includes(a.id)} onChange={() => alternar(a.id)} />{a.nome}</label>
-            ))}</div>
+            {!alunos.length ? <Vazio>Registe alunos primeiro.</Vazio> : (
+              <>
+                {sel.length > 0 && (
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.4rem', marginBottom: '.6rem' }}>
+                    {sel.map((id) => (
+                      <button key={id} type="button" className="s" style={{ borderRadius: 99, padding: '.2rem .65rem', fontSize: '.85rem' }}
+                        onClick={() => alternar(id)} aria-label={`Remover ${nome(id)}`}>
+                        {nome(id)} ×
+                      </button>
+                    ))}
+                  </div>
+                )}
+                <F label="Pesquisar aluno por nome ou processo">
+                  <input value={buscaAluno} onChange={(e) => setBuscaAluno(e.target.value)} placeholder="Ex.: Mateus ou 20240101" />
+                </F>
+                {!alunosFiltrados.length ? <Vazio>Nenhum aluno encontrado para essa pesquisa.</Vazio> : (
+                  <div className="grelha" style={{ maxHeight: 190, overflowY: 'auto', marginTop: '.6rem', paddingRight: '.25rem' }}>
+                    {alunosFiltrados.map((a) => (
+                      <label key={a.id} className="chk">
+                        <input type="checkbox" checked={sel.includes(a.id)} onChange={() => alternar(a.id)} />
+                        <span>{a.nome} <span className="meta">({a.numero_processo} · {nomeTurma(turmas, a.turma_id)})</span></span>
+                      </label>
+                    ))}
+                  </div>
+                )}
+              </>
+            )}
           </fieldset>
           {erro && <p className="erro" role="alert">{erro}</p>}
           <button className="p">Guardar ocorrência</button>
         </form>
       )}
       <section className="cartao"><h2>Ocorrências</h2>
-        {!ocs.length ? <Vazio>Ainda não há ocorrências registadas.</Vazio> : (
-          <ul className="l">{ocs.map((o) => (
+        <div className="grelha" style={{ marginBottom: '.75rem' }}>
+          <F label="Filtrar por aluno"><select value={alunoFiltro} onChange={(e) => setAlunoFiltro(e.target.value)}><option value="">Todos os alunos</option>{alunos.map((a) => <option key={a.id} value={a.id}>{a.nome}</option>)}</select></F>
+          <F label="De"><input type="date" value={de} onChange={(e) => setDe(e.target.value)} /></F>
+          <F label="Até"><input type="date" value={ate} onChange={(e) => setAte(e.target.value)} /></F>
+        </div>
+        {(alunoFiltro || de || ate) && <p style={{ margin: '0 0 .75rem' }}><button type="button" className="s" onClick={() => { setAlunoFiltro(''); setDe(''); setAte(''); }}>Limpar filtros</button></p>}
+        {!lista.length ? <Vazio>{ocs.length ? 'Nenhuma ocorrência encontrada para os filtros escolhidos.' : 'Ainda não há ocorrências registadas.'}</Vazio> : (
+          <ul className="l">{lista.map((o) => (
             <li key={o.id}><h3>{o.titulo}</h3>
-              <div className="meta">{data(o.data_ocorrencia)}{o.local ? ` · ${o.local}` : ''}</div>
+              <div className="meta">{data(o.data_ocorrencia || o.updated_at)}{o.local ? ` · ${o.local}` : ''}</div>
               <p>{o.descricao}</p>
               {o.testemunhas_intervenientes && <div className="meta">Testemunhas e intervenientes: {o.testemunhas_intervenientes}</div>}
               <div className="meta">Alunos: {jn.filter((j) => j.ocorrencia_id === o.id).map((j) => nome(j.aluno_id)).join(', ') || '—'}</div>
@@ -142,9 +201,20 @@ export function Medidas({ ro }) {
   const jn = useLiveQuery(() => db.ocorrencia_aluno.toArray(), []) || [];
   const ms = useLiveQuery(() => db.medida_disciplinar.toArray(), []) || [];
   const [oc, setOc] = useState('');
+  const [busca, setBusca] = useState('');
+  const [estadoFiltro, setEstadoFiltro] = useState('');
   const nome = (id) => alunos.find((a) => a.id === id)?.nome || '?';
   const tit = (id) => ocs.find((o) => o.id === id)?.titulo || '?';
   const envolvidos = jn.filter((j) => j.ocorrencia_id === oc);
+  const termo = busca.trim().toLowerCase();
+  const lista = [...ms]
+    .filter((m) => {
+      if (estadoFiltro && m.status !== estadoFiltro) return false;
+      if (!termo) return true;
+      const a = alunos.find((x) => x.id === m.aluno_id);
+      return `${a?.nome || ''} ${a?.numero_processo || ''} ${tit(m.ocorrencia_id)} ${m.descricao || ''}`.toLowerCase().includes(termo);
+    })
+    .sort((a, b) => ts(b.data_aplicacao || b.updated_at) - ts(a.data_aplicacao || a.updated_at));
 
   async function add(e) {
     e.preventDefault();
@@ -167,8 +237,13 @@ export function Medidas({ ro }) {
         </form>
       )}
       <section className="cartao"><h2>Acompanhamento das medidas</h2>
-        {!ms.length ? <Vazio>Ainda não há medidas registadas.</Vazio> : (
-          <ul className="l">{ms.map((m) => (
+        <div className="grelha" style={{ marginBottom: '.75rem' }}>
+          <F label="Pesquisar por aluno, ocorrência ou medida"><input value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="Nome, processo, ocorrência ou descrição" /></F>
+          <F label="Filtrar por estado"><select value={estadoFiltro} onChange={(e) => setEstadoFiltro(e.target.value)}><option value="">Todos os estados</option>{Object.entries(ESTADOS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></F>
+        </div>
+        {(busca || estadoFiltro) && <p style={{ margin: '0 0 .75rem' }}><button type="button" className="s" onClick={() => { setBusca(''); setEstadoFiltro(''); }}>Limpar filtros</button></p>}
+        {!lista.length ? <Vazio>{ms.length ? 'Nenhuma medida encontrada para os filtros escolhidos.' : 'Ainda não há medidas registadas.'}</Vazio> : (
+          <ul className="l">{lista.map((m) => (
             <li key={m.id}><h3>{nome(m.aluno_id)}</h3>
               <div className="meta">{tit(m.ocorrencia_id)} · aplicada em {data(m.data_aplicacao)}</div>
               <p>{m.descricao}</p>
