@@ -90,7 +90,7 @@ export function Ocorrencias({ user, ro }) {
     if (!sel.length) return setErro('Escolha pelo menos um aluno envolvido na ocorrência.');
     const d = new FormData(e.target);
     const o = await save('ocorrencia', {
-      registado_por_id: user.id, titulo: d.get('titulo'), descricao: d.get('descricao'),
+      registado_por_id: user.remoto ? user.id : null, titulo: d.get('titulo'), descricao: d.get('descricao'),
       testemunhas_intervenientes: d.get('test'), local: d.get('local'),
       data_ocorrencia: new Date(d.get('data')).toISOString(),
     });
