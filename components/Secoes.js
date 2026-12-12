@@ -2,6 +2,8 @@
 import { useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db, save } from '../lib/db';
+import { diaLocal, momentoLocal, limitesNascimento, validarNascimento, validarOcorrencia, validarAplicacao } from '../lib/datas';
+import CampoData from './CampoData';
 
 const F = ({ label, children }) => <label className="f">{label}{children}</label>;
 const Vazio = ({ children }) => <p className="vazio">{children}</p>;
@@ -68,7 +70,7 @@ export function Alunos({ ro }) {
             <F label="Nome completo"><input name="nome" required /></F>
             <F label="Número de processo"><input name="numero_processo" required /></F>
             <F label="Turma"><select name="turma_id" required><option value="">Escolha a turma</option>{turmas.map((t) => <option key={t.id} value={t.id}>{t.nome}</option>)}</select></F>
-            <F label="Data de nascimento"><input name="data_nascimento" type="date" /></F>
+            <CampoData label="Data de nascimento" name="data_nascimento" {...limitesNascimento()} validar={validarNascimento} />
           </div>
           <button className="p">Guardar aluno</button>
         </form>
@@ -134,7 +136,7 @@ export function Ocorrencias({ user, ro }) {
           <h2>Registar ocorrência</h2>
           <div className="grelha">
             <F label="Título"><input name="titulo" required /></F>
-            <F label="Data e hora"><input name="data" type="datetime-local" required /></F>
+            <CampoData label="Data e hora" name="data" type="datetime-local" required max={momentoLocal} validar={validarOcorrencia} />
             <F label="Local"><input name="local" /></F>
           </div>
           <div style={{ marginTop: '.75rem' }}><F label="Descrição dos acontecimentos"><textarea name="descricao" rows={4} required /></F></div>
@@ -176,8 +178,8 @@ export function Ocorrencias({ user, ro }) {
       <section className="cartao"><h2>Ocorrências</h2>
         <div className="grelha" style={{ marginBottom: '.75rem' }}>
           <F label="Filtrar por aluno"><select value={alunoFiltro} onChange={(e) => setAlunoFiltro(e.target.value)}><option value="">Todos os alunos</option>{alunos.map((a) => <option key={a.id} value={a.id}>{a.nome}</option>)}</select></F>
-          <F label="De"><input type="date" value={de} onChange={(e) => setDe(e.target.value)} /></F>
-          <F label="Até"><input type="date" value={ate} onChange={(e) => setAte(e.target.value)} /></F>
+          <F label="De"><input type="date" value={de} max={ate || diaLocal()} onChange={(e) => setDe(e.target.value)} /></F>
+          <F label="Até"><input type="date" value={ate} min={de || undefined} max={diaLocal()} onChange={(e) => setAte(e.target.value)} /></F>
         </div>
         {(alunoFiltro || de || ate) && <p style={{ margin: '0 0 .75rem' }}><button type="button" className="s" onClick={() => { setAlunoFiltro(''); setDe(''); setAte(''); }}>Limpar filtros</button></p>}
         {!lista.length ? <Vazio>{ocs.length ? 'Nenhuma ocorrência encontrada para os filtros escolhidos.' : 'Ainda não há ocorrências registadas.'}</Vazio> : (
@@ -206,6 +208,8 @@ export function Medidas({ ro }) {
   const nome = (id) => alunos.find((a) => a.id === id)?.nome || '?';
   const tit = (id) => ocs.find((o) => o.id === id)?.titulo || '?';
   const envolvidos = jn.filter((j) => j.ocorrencia_id === oc);
+  const dataOc = ocs.find((o) => o.id === oc)?.data_ocorrencia;
+  const diaOc = dataOc ? diaLocal(new Date(dataOc)) : undefined;
   const termo = busca.trim().toLowerCase();
   const lista = [...ms]
     .filter((m) => {
@@ -230,7 +234,7 @@ export function Medidas({ ro }) {
           <div className="grelha">
             <F label="Ocorrência"><select name="ocorrencia" required value={oc} onChange={(e) => setOc(e.target.value)}><option value="">Escolha a ocorrência</option>{ocs.map((o) => <option key={o.id} value={o.id}>{o.titulo}</option>)}</select></F>
             <F label="Aluno"><select name="aluno" required><option value="">Escolha o aluno</option>{envolvidos.map((j) => <option key={j.aluno_id} value={j.aluno_id}>{nome(j.aluno_id)}</option>)}</select></F>
-            <F label="Data de aplicação"><input name="data" type="date" required /></F>
+            <CampoData label="Data de aplicação" name="data" required min={diaOc} validar={(v) => validarAplicacao(v, diaOc)} />
           </div>
           <div style={{ marginTop: '.75rem' }}><F label="Descrição da medida"><textarea name="descricao" rows={2} required /></F></div>
           <button className="p">Guardar medida</button>
