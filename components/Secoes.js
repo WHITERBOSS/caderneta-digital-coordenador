@@ -20,7 +20,9 @@ const ts = (s) => {
 const dataMs = (o) => ts(o.data_ocorrencia || o.updated_at);
 const nomeTurma = (turmas, id) => turmas.find((t) => t.id === id)?.nome || 'Sem turma';
 const norm = (s) => String(s ?? '').trim().toLowerCase();
-const bateAluno = (a, q) => (`${a.nome} ${a.numero_processo}`).toLowerCase().includes(norm(q));
+const bateAluno = (a, q) => limpa(`${a.nome} ${a.numero_processo}`).includes(limpa(q));
+const limpa = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9\s]/g, '').toLowerCase().trim();
+
 
 export function Turmas({ ro }) {
   const turmas = useLiveQuery(() => db.turma.toArray(), []) || [];
