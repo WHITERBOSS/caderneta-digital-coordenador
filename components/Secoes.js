@@ -318,23 +318,91 @@ export function Medidas({ ro }) {
 }
 
 export function Historico() {
+  const turmas = useLiveQuery(() => db.turma.toArray(), []) || [];
   const alunos = useLiveQuery(() => db.aluno.toArray(), []) || [];
   const ocs = useLiveQuery(() => db.ocorrencia.toArray(), []) || [];
   const jn = useLiveQuery(() => db.ocorrencia_aluno.toArray(), []) || [];
   const ms = useLiveQuery(() => db.medida_disciplinar.toArray(), []) || [];
   const [id, setId] = useState('');
-  const minhas = ocs.filter((o) => jn.some((j) => j.ocorrencia_id === o.id && j.aluno_id === id));
+  const [q, setQ] = useState('');
+  const [turmaFiltro, setTurmaFiltro] = useState('');
+
+  const alunosFiltrados = alunos.filter(
+    (a) => (!turmaFiltro || a.turma_id === turmaFiltro) && bateAluno(a, q)
+  );
+  const alunoSel = alunos.find((a) => a.id === id);
+  const minhas = [...ocs]
+    .filter((o) => jn.some((j) => j.ocorrencia_id === o.id && j.aluno_id === id))
+    .sort((a, b) => dataMs(b) - dataMs(a));
+
   return (
-    <section className="cartao"><h2>Histórico do aluno</h2>
-      <F label="Aluno"><select value={id} onChange={(e) => setId(e.target.value)}><option value="">Escolha o aluno</option>{alunos.map((a) => <option key={a.id} value={a.id}>{a.nome}</option>)}</select></F>
-      {id && (!minhas.length ? <p className="vazio">Este aluno não tem ocorrências registadas.</p> : (
-        <ul className="l">{minhas.map((o) => (
-          <li key={o.id}><h3>{o.titulo}</h3><div className="meta">{data(o.data_ocorrencia)}</div><p>{o.descricao}</p>
-            {ms.filter((m) => m.ocorrencia_id === o.id && m.aluno_id === id).map((m) => (
-              <div key={m.id} className="meta">Medida: {m.descricao} <span className="tag">{ESTADOS[m.status]}</span></div>
+    <section className="cartao">
+      <h2>Histórico do aluno</h2>
+      <div className="grelha" style={{ marginBottom: '.75rem' }}>
+        <F label="Pesquisar por nome ou processo">
+          <input
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="Ex.: Mateus ou 20240101"
+          />
+        </F>
+        <F label="Filtrar por turma">
+          <select value={turmaFiltro} onChange={(e) => setTurmaFiltro(e.target.value)}>
+            <option value="">Todas as turmas</option>
+            {turmas.map((t) => (
+              <option key={t.id} value={t.id}>{t.nome}</option>
             ))}
-          </li>
-        ))}</ul>
+          </select>
+        </F>
+      </div>
+      {(q || turmaFiltro) && (
+        <p style={{ margin: '0 0 .75rem' }}>
+          <button type="button" className="s" onClick={() => { setQ(''); setTurmaFiltro(''); }}>
+            Limpar filtros
+          </button>
+        </p>
+      )}
+      <F label={`Aluno (${alunosFiltrados.length})`}>
+        <select value={id} onChange={(e) => setId(e.target.value)}>
+          <option value="">
+            {alunosFiltrados.length ? 'Escolha o aluno' : 'Nenhum aluno encontrado'}
+          </option>
+          {alunosFiltrados.map((a) => (
+            <option key={a.id} value={a.id}>
+              {a.nome} ({a.numero_processo} · {nomeTurma(turmas, a.turma_id)})
+            </option>
+          ))}
+        </select>
+      </F>
+
+      {alunoSel && (
+        <p className="meta" style={{ marginTop: '.75rem' }}>
+          Processo <b>{alunoSel.numero_processo}</b> · {nomeTurma(turmas, alunoSel.turma_id)}
+        </p>
+      )}
+
+      {id && (!minhas.length ? (
+        <p className="vazio">Este aluno não tem ocorrências registadas.</p>
+      ) : (
+        <ul className="l">
+          {minhas.map((o) => (
+            <li key={o.id}>
+              <h3>{o.titulo}</h3>
+              <div className="meta">
+                {data(o.data_ocorrencia || o.updated_at)}
+                {o.local ? ` · ${o.local}` : ''}
+              </div>
+              <p>{o.descricao}</p>
+              {ms
+                .filter((m) => m.ocorrencia_id === o.id && m.aluno_id === id)
+                .map((m) => (
+                  <div key={m.id} className="meta">
+                    Medida: {m.descricao} <span className="tag">{ESTADOS[m.status]}</span>
+                  </div>
+                ))}
+            </li>
+          ))}
+        </ul>
       ))}
     </section>
   );
