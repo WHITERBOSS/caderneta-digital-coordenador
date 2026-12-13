@@ -33,15 +33,15 @@ create table medida_disciplinar (
   data_aplicacao date, updated_at timestamptz not null default now()
 );
 
-create function touch() returns trigger language plpgsql as $$
+create or replace function touch() returns trigger language plpgsql as $$
 begin new.updated_at = now(); return new; end $$;
 
-create function meu_perfil() returns text language sql stable security definer set search_path = public as $$
+create or replace function meu_perfil() returns text language sql stable security definer set search_path = public as $$
   select perfil from perfil where id = auth.uid() $$;
 
 -- A primeira conta criada é 'admin'; as seguintes nascem 'coordenador'. Para mudar:
 -- update perfil set perfil = 'direcao' where id = '<uuid>';
-create function novo_utilizador() returns trigger language plpgsql security definer set search_path = public as $$
+create or replace function novo_utilizador() returns trigger language plpgsql security definer set search_path = public as $$
 begin
   insert into perfil (id, nome, perfil) values (new.id, split_part(new.email,'@',1),
     case when (select count(*) from perfil) = 0 then 'admin' else 'coordenador' end);
@@ -65,6 +65,7 @@ grant select on curso to authenticated;
 do $$ declare t text; begin
   foreach t in array array['turma','aluno','ocorrencia','ocorrencia_aluno','medida_disciplinar'] loop
     execute format('alter table %I enable row level security', t);
+    execute format('grant select, insert, update, delete on table %I to authenticated', t);
 
     execute format('create policy "ler" on %I for select to authenticated using (meu_perfil() in (''coordenador'',''admin'',''direcao''))', t);
     execute format('create policy "escrever" on %I for all to authenticated using (meu_perfil() = ''coordenador'') with check (meu_perfil() = ''coordenador'')', t);
