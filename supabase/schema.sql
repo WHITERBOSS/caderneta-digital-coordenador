@@ -2,7 +2,12 @@
 create table perfil (
   id uuid primary key references auth.users on delete cascade,
   nome text,
-  perfil text not null default 'coordenador' check (perfil in ('coordenador','admin','direcao'))
+  perfil text not null default 'coordenador' check (perfil in ('coordenador','admin','direcao','inativo'))
+);
+create table if not exists curso (
+  id uuid primary key default gen_random_uuid(),
+  nome text not null unique,
+  area text not null
 );
 create table turma (
   id uuid primary key, nome text not null, curso text, classe text, turno text,
@@ -46,12 +51,23 @@ create trigger on_auth_user_created after insert on auth.users for each row exec
 
 alter table perfil enable row level security;
 create policy "ler perfis" on perfil for select to authenticated using (true);
+drop policy if exists "admin gere perfis" on perfil;
+create policy "admin gere perfis" on perfil for update to authenticated
+  using (meu_perfil() = 'admin')
+  with check (meu_perfil() = 'admin');
+grant select, update on table public.perfil to authenticated;
+
+alter table curso enable row level security;
+drop policy if exists curso_leitura on curso;
+create policy curso_leitura on curso for select to authenticated using (true);
+grant select on curso to authenticated;
 
 do $$ declare t text; begin
   foreach t in array array['turma','aluno','ocorrencia','ocorrencia_aluno','medida_disciplinar'] loop
     execute format('alter table %I enable row level security', t);
-    execute format('create policy "ler" on %I for select to authenticated using (true)', t);
-    execute format('create policy "escrever" on %I for all to authenticated using (meu_perfil() in (''coordenador'',''admin'')) with check (meu_perfil() in (''coordenador'',''admin''))', t);
+
+    execute format('create policy "ler" on %I for select to authenticated using (meu_perfil() in (''coordenador'',''admin'',''direcao''))', t);
+    execute format('create policy "escrever" on %I for all to authenticated using (meu_perfil() = ''coordenador'') with check (meu_perfil() = ''coordenador'')', t);
     execute format('create trigger touch before insert or update on %I for each row execute function touch()', t);
   end loop;
 end $$;
