@@ -67,7 +67,7 @@ export default function Login() {
         <div className="marca">Caderneta <span>Digital</span></div>
         <div className="estado" role="status">
           <b className={modo === 'online' ? '' : 'off'}>{modo === 'online' ? 'Online' : 'Só offline'}</b>{' '}
-          <button type="button" className="s" onClick={() => mudar(modo === 'online' ? 'offline' : 'online')}>Passar para {modo === 'online' ? 'offline' : 'online'}</button>
+
         </div>
       </header>
       <main className="acesso">
