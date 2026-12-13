@@ -25,6 +25,9 @@ export default function Login() {
     const m = getModo();
     setModoUi(m);
     if (m === 'offline') garantirAdmin();
+    if (new URLSearchParams(location.search).get('inativa')) {
+      setErro('A sua conta está desactivada. Fale com o administrador.');
+    }
   }, []);
 
   function mudar(m) { setModo(m); location.reload(); }
@@ -50,38 +53,43 @@ export default function Login() {
     const { data, error } = criar ? await supabase.auth.signUp(cred) : await supabase.auth.signInWithPassword(cred);
     if (error) return setErro(traduzir(error.message));
     if (!data.session) return setAviso('Conta criada. Confirme o e-mail e entre em seguida.');
+    const { data: p } = await supabase.from('perfil').select('perfil').eq('id', data.user.id).maybeSingle();
+    if (p?.perfil === 'inativo') {
+      await supabase.auth.signOut();
+      return setErro('A sua conta está desactivada. Fale com o administrador.');
+    }
     router.replace('/');
   }
 
   return (
     <>
-    <header className="barra">
-      <div className="marca">Caderneta <span>Digital</span></div>
-      <div className="estado" role="status">
-        <b className={modo === 'online' ? '' : 'off'}>{modo === 'online' ? 'Online' : 'Só offline'}</b>{' '}
-        <button type="button" className="s" onClick={() => mudar(modo === 'online' ? 'offline' : 'online')}>Passar para {modo === 'online' ? 'offline' : 'online'}</button>
-      </div>
-    </header>
-    <main className="acesso">
-      <form onSubmit={entrar} className="cartao">
-        <div className="separadores">
-          {[[false, 'Iniciar sessão'], [true, 'Criar conta']].map(([v, t]) => <button key={t} type="button" aria-pressed={criar === v} onClick={() => { setCriar(v); setErro(''); setAviso(''); }}>{t}</button>)}
+      <header className="barra">
+        <div className="marca">Caderneta <span>Digital</span></div>
+        <div className="estado" role="status">
+          <b className={modo === 'online' ? '' : 'off'}>{modo === 'online' ? 'Online' : 'Só offline'}</b>{' '}
+
         </div>
-        <h1 style={{ marginBottom: '1rem' }}>{criar ? 'Criar conta' : 'Bem-vindo'}</h1>
-        <label className="f">E-mail<input name="email" type="email" required autoComplete="email" /></label>
-        <label className="f" style={{ marginTop: '.75rem' }}>Palavra-passe
-          <input name="senha" type="password" required minLength={6} autoComplete={criar ? 'new-password' : 'current-password'} />
-        </label>
-        {criar && modo === 'offline' && (
-          <label className="f" style={{ marginTop: '.75rem' }}>Perfil (só para testes)
-            <select name="perfil"><option value="coordenador">Coordenador</option><option value="direcao">Direcção</option><option value="admin">Administrador</option></select>
+      </header>
+      <main className="acesso">
+        <form onSubmit={entrar} className="cartao">
+          <div className="separadores">
+            {[[false, 'Iniciar sessão'], [true, 'Criar conta']].map(([v, t]) => <button key={t} type="button" aria-pressed={criar === v} onClick={() => { setCriar(v); setErro(''); setAviso(''); }}>{t}</button>)}
+          </div>
+          <h1 style={{ marginBottom: '1rem' }}>{criar ? 'Criar conta' : 'Bem-vindo'}</h1>
+          <label className="f">E-mail<input name="email" type="email" required autoComplete="email" /></label>
+          <label className="f" style={{ marginTop: '.75rem' }}>Palavra-passe
+            <input name="senha" type="password" required minLength={6} autoComplete={criar ? 'new-password' : 'current-password'} />
           </label>
-        )}
-        {erro && <p className="erro" role="alert">{erro}</p>}
-        {aviso && <p className="meta" role="status">{aviso}</p>}
-        <button className="p" type="submit">{criar ? 'Criar conta' : 'Iniciar sessão'}</button>
-      </form>
-    </main>
+          {criar && modo === 'offline' && (
+            <label className="f" style={{ marginTop: '.75rem' }}>Perfil (só para testes)
+              <select name="perfil"><option value="coordenador">Coordenador</option><option value="direcao">Direcção</option><option value="admin">Administrador</option></select>
+            </label>
+          )}
+          {erro && <p className="erro" role="alert">{erro}</p>}
+          {aviso && <p className="meta" role="status">{aviso}</p>}
+          <button className="p" type="submit">{criar ? 'Criar conta' : 'Iniciar sessão'}</button>
+        </form>
+      </main>
     </>
   );
 }
