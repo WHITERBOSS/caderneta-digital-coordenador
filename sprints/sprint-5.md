@@ -1,67 +1,184 @@
-# Sprint 5 (10 a 13 de Dezembro de 2026 — Semanas Simuladas 9 e 10)
+# SPRINT 5 — CADERNETA DIGITAL DO COORDENADOR DE TURNO
 
-## 1. Planeamento da Sprint
-- **Registado em:** 10/12/2026.
-- **Objectivo:** Entregar a Caderneta Digital a funcionar localmente, com autenticação por perfil, turmas e alunos, ocorrências, medidas e histórico do aluno.
-- **Equipa:** Orlando Cumandala (`@WHITERBOSS`), Augusto Nangayafina (`@N4ngasCoder`) e Sabino Gaspar (`@sabino-gaspar`, Product Owner e Developer).
-- **Decisões técnicas:** usar Node.js, Next.js e Supabase; os três membros vão programar.
-- **Issues escolhidas:**
-  - #__ Base com Next.js e Supabase (Orlando)
-  - #__ Layout e navegação (Sabino)
-  - #__ Autenticação e acesso por perfil (Orlando)
-  - #__ Turmas e alunos (Augusto)
-  - #__ Ocorrências com vários alunos (Orlando)
-  - #__ Medidas (Augusto)
-  - #__ Histórico do aluno (Sabino)
-  - #__ Protótipo da interface (Sabino)
-  - #__ Testes (Augusto)
-  - #__ README (Orlando e Sabino)
+**Período:** 10 a 13 de Dezembro de 2026  
+**Projecto:** Caderneta Digital do Coordenador de Turno  
+**Disciplina:** Engenharia de Software I  
+**Instituição:** ISPTEC
 
-## 2. Reuniões Diárias
+## 1. Objectivo da Sprint
+
+O principal objectivo da Sprint 5 foi desenvolver e melhorar uma versão funcional da Caderneta Digital do Coordenador de Turno, permitindo a autenticação dos utilizadores, a gestão de turmas e alunos, o registo de ocorrências, a aplicação de medidas disciplinares e a consulta do histórico dos alunos.
+
+Também se pretendeu implementar o funcionamento offline, possibilitando a utilização da aplicação sem ligação à Internet e a sincronização dos dados quando a ligação fosse restabelecida.
+
+## 2. Constituição da equipa
+
+| Membro | Papel |
+|---|---|
+| Sabino Gaspar (@sabino-gaspar) | Product Owner e Developer |
+| Orlando Cumandala (@WHITERBOSS) | Scrum Master |
+| Augusto Nangayafina (@N4ngasCoder) | Developer |
+
+Durante esta Sprint, o Sabino também participou directamente no desenvolvimento, para além das responsabilidades de Product Owner.
+
+## 3. Tecnologias utilizadas
+
+- **Node.js:** ambiente de execução JavaScript.
+- **Next.js:** framework utilizado no desenvolvimento da aplicação.
+- **Supabase:** plataforma utilizada para a gestão da base de dados e serviços de autenticação.
+- **Git e GitHub:** controlo de versões, gestão de Issues e Pull Requests.
+- **Inteligência Artificial:** utilizada como ferramenta de apoio ao desenvolvimento e resolução de problemas.
+
+## 4. Registo diário da Sprint
 
 ### Dia 1 — 10/12/2026
-- **Decidimos:** usar Node.js, Next.js e Supabase, e todos programar.
-- **Orlando vai fazer:** base do projecto e autenticação.
-- **Augusto vai fazer:** turmas e alunos.
-- **Sabino vai fazer:** issues, protótipo e layout.
-- **Impedimentos:** [preencher ou «nenhum»]
-- **Ajuste durante o dia (Sabino):** a primeira versão completa do sistema (base Next.js + Supabase, autenticação por perfil, turmas e alunos, ocorrências com vários alunos, medidas, histórico e modo offline com sincronização) foi desenvolvida pelo Sabino, com apoio de inteligência artificial (ver «Uso da IA»). Esta versão passa a ser a base do grupo. [Confirmar com Orlando e Augusto]
-- **Orlando vai fazer agora:** [ex.: rever o PR do Sabino sobre autenticação e perfis, testar os perfis `coordenador` e `direcao`, escrever o README]
-- **Augusto vai fazer agora:** [ex.: rever o PR sobre turmas, alunos e medidas, executar os testes manuais e registar o relatório de testes]
-- **Impedimentos:** Nenhum
+
+**O que foi feito:**
+
+- A equipa definiu as tecnologias a utilizar no desenvolvimento da aplicação, optando por Node.js, Next.js e Supabase.
+- Sabino desenvolveu a primeira versão funcional da aplicação, com apoio de ferramentas de Inteligência Artificial.
+- Foram implementadas funcionalidades de autenticação por perfil, gestão de turmas e alunos, registo de ocorrências, aplicação de medidas disciplinares e consulta do histórico dos alunos.
+- Foi também preparada a funcionalidade de utilização offline e sincronização dos dados.
+- Orlando trabalhou na configuração inicial do projecto e na autenticação.
+- Sabino organizou as Issues e trabalhou na estrutura e no protótipo da interface.
+
+**Impedimentos:** Não foram registados impedimentos relevantes.
 
 ### Dia 2 — 11/12/2026
-- **Sabino (fiz):** concluí a issue do modo offline e abri o PR #48 (`feat/modo-offline-interruptor`) com o interruptor online/offline, as contas locais sem confirmação de e-mail e a sincronização ao voltar ao modo online. Resolvi o conflito no `README.md`, mantendo a versão da `main`. Actualizei o `README.md` e o `processo.md` para a nova stack (Node.js, Next.js, Supabase). Criei as issues de melhoria seguintes (ver abaixo).
-- **Sabino (vou fazer):** acompanhar a revisão do PR #48 e corrigir o que for pedido, e validar as melhorias de acordo com os critérios de aceitação.
-- **Orlando (vai fazer):** rever o PR #48 e testar o sistema a sério, nos perfis `admin`, `coordenador` e `direcao`, e nos modos online e offline, registando os resultados no relatório de testes do `README.md`.
-- **Augusto (vai fazer):** melhorar o sistema, principalmente o front end: interface, validação das datas e dos formulários e filtros nas listas (issues #__, #__, #__). 
-- **Novas issues da sprint (Product Owner):** melhorar o front end; validar datas (ocorrência não pode ser futura, medida não pode ser anterior à ocorrência, data de nascimento válida); validar formulários e evitar duplicados; filtros nas listas; tratar falhas de sincronização; acessibilidade. Issues #__ a #__.
-- **Alteração à distribuição:** as issues «Turmas e alunos», «Medidas» e «Testes», que estavam atribuídas ao Augusto, foram cumpridas na primeira versão do código; o Augusto passa a trabalhar nas melhorias e o Orlando nos testes. 
-- **Impedimentos:** Poderá surgir indisponibilidade por parte de alguns.
 
-## 3. Revisão da Sprint
-[Por preencher no dia da revisão: o que foi demonstrado, demonstração enviada ao coordenador, retorno recebido (ou «O Product Owner representou o coordenador de turno»).]
+**O que foi feito:**
 
-## 4. Retrospectiva
-- **O que correu bem:** [ ]
-- **O que melhorar:** [ ]
-- **Acção para a próxima sprint:** [ ]
-- **Desafio a vigiar:** [ ]
-- **Uso da IA nesta sprint:** a ferramenta Claude (Anthropic) foi usada pelo Sabino, em 10/12/2026, para gerar a primeira versão do código (Next.js, esquema SQL do Supabase, base de dados local com sincronização offline e interface). Em 11/12/2026, foi usada de novo para o interruptor online/offline com contas locais, e para redigir o `README.md`, o `processo.md`, as issues e este registo. O código está a ser executado, testado e revisto pelo grupo através de Pull Requests. [Registar aqui o que foi corrigido ou alterado]
+- Sabino concluiu a implementação do modo offline, permitindo alternar entre os modos online e offline.
+- Foram implementadas contas locais sem necessidade de confirmação de e-mail.
+- Foi preparada a sincronização dos dados quando a ligação à Internet fosse restabelecida.
+- Foi submetido o Pull Request #48, relacionado com a funcionalidade do modo offline.
+- Foi submetido o Pull Request #49, com alterações e melhorias no projecto.
+- Foi resolvido um conflito no README, mantendo-se a versão da branch `main`.
+- Foram actualizados os ficheiros `README.md` e `processo.md`, de acordo com as tecnologias adoptadas.
+- Foram criadas Issues para melhorias da interface, validação de datas, prevenção de duplicados, filtros, falhas de sincronização e acessibilidade.
+- Orlando realizou a revisão dos Pull Requests #48 e #49.
 
-## 5. Contribuições e Revisões
-| Membro | Contribuição | Pull Request revisto |
-|---|---|---|
-| Sabino Gaspar | Primeira versão do sistema (código, esquema da base de dados e modo offline), com apoio de IA; issues e protótipo. PR #48 (interruptor online/offline e contas locais). | [PR de um colega, #__] |
-| Orlando Cumandala | [a preencher após o teste e a revisão] | [PR #48 do Sabino] |
-| Augusto Nangayafina | [a preencher após as melhorias] | [PR #__] |
+**Impedimentos:** Foi necessário resolver um conflito no README durante a integração das alterações.
 
-## 6. Medidas de Fluxo
-| Medida | Valor |
+### Dia 3 — 12/12/2026
+
+**O que foi feito:**
+
+- Sabino trabalhou na melhoria da interface da aplicação, procurando tornar a navegação e a utilização do sistema mais simples.
+- Corrigiu o problema relacionado com a validação das datas nos formulários.
+- Realizou testes funcionais à aplicação, verificando o funcionamento das funcionalidades implementadas.
+- Fez a revisão do Pull Request #55, submetido por Orlando, e aprovou as alterações.
+- Orlando preparou e submeteu o ficheiro `seed.sql`, contendo dados fictícios para demonstração, incluindo 11 cursos, 6 turmas, 14 alunos, 6 ocorrências e 7 medidas disciplinares.
+- Orlando trabalhou na estrutura da base de dados e nos dados iniciais, através do Pull Request #52.
+- Foram implementados filtros nas listas e pesquisa rápida de alunos, através do Pull Request #53.
+- Orlando também reviu e aprovou os Pull Requests #48 e #49, submetidos por Sabino.
+
+**Impedimentos:** Não foram registados impedimentos relevantes.
+
+### Dia 4 — 13/12/2026
+
+**Actividades de encerramento e registo:**
+
+- Organização e actualização do registo das actividades realizadas durante a Sprint.
+- Consolidação das contribuições dos membros da equipa.
+- Preparação da revisão e retrospectiva da Sprint 5.
+- Verificação das Issues e dos Pull Requests associados ao trabalho desenvolvido.
+
+**Impedimentos:** Não foram registados impedimentos relevantes.
+
+## 5. Revisão da Sprint (Sprint Review)
+
+Durante a Sprint 5, a equipa conseguiu desenvolver uma versão funcional da Caderneta Digital do Coordenador de Turno.
+
+Entre os principais resultados alcançados destacam-se:
+
+- Implementação da autenticação e acesso por perfil.
+- Gestão de turmas e alunos.
+- Registo de ocorrências envolvendo um ou vários alunos.
+- Aplicação de medidas disciplinares.
+- Consulta do histórico dos alunos.
+- Implementação do modo offline e preparação da sincronização dos dados.
+- Melhoria da interface e validação de datas nos formulários.
+- Criação de dados fictícios para demonstração.
+- Implementação de filtros e pesquisa rápida de alunos.
+
+A equipa também realizou testes funcionais e revisão de código através dos Pull Requests, contribuindo para a melhoria da qualidade da aplicação.
+
+## 6. Retrospectiva da Sprint
+
+### O que correu bem?
+
+- Foi possível desenvolver uma versão funcional da aplicação.
+- Houve colaboração entre os membros da equipa.
+- Foram implementadas funcionalidades importantes para o funcionamento do sistema.
+- A utilização do GitHub facilitou a organização das tarefas e a revisão do código.
+- A equipa conseguiu identificar e corrigir alguns problemas durante o desenvolvimento.
+
+### O que poderia ser melhorado?
+
+- Melhorar a distribuição das tarefas entre os membros.
+- Antecipar a revisão e integração dos Pull Requests.
+- Realizar testes de forma contínua durante o desenvolvimento.
+- Melhorar a comunicação sobre o estado das tarefas.
+
+### Acções de melhoria para a próxima Sprint
+
+- Continuar a melhorar a interface da aplicação.
+- Reforçar os testes funcionais.
+- Corrigir os problemas identificados.
+- Validar o funcionamento da base de dados e das políticas de segurança.
+- Melhorar a estabilidade da funcionalidade offline e da sincronização.
+
+### Desafios a acompanhar
+
+Garantir a consistência dos dados, a segurança do acesso dos utilizadores e o correcto funcionamento da sincronização entre os dados locais e o Supabase.
+
+## 7. Utilização de Inteligência Artificial
+
+Durante a Sprint 5, foram utilizadas ferramentas de Inteligência Artificial como apoio ao desenvolvimento da aplicação.
+
+A sua utilização contribuiu para:
+
+- Apoiar a criação da estrutura inicial da aplicação.
+- Auxiliar na implementação de funcionalidades.
+- Apoiar a identificação e resolução de erros.
+- Sugerir melhorias no código e na interface.
+
+As sugestões geradas foram utilizadas como apoio ao trabalho dos membros da equipa, sendo necessário verificar e adaptar as soluções ao projecto.
+
+## 8. Contribuições individuais
+
+| Membro | Contribuições realizadas |
 |---|---|
-| Trabalho em curso (máximo atingido) | [ ] |
-| Débito (issues concluídas na sprint) | [ ] |
-| Idade do item mais antigo ainda em curso | [ ] dias |
-| Tempo de ciclo (3 issues concluídas) | #__: [ ] · #__: [ ] · #__: [ ] |
+| Sabino Gaspar | Desenvolvimento da primeira versão funcional da aplicação; implementação da autenticação, gestão de turmas e alunos, ocorrências, medidas disciplinares, histórico e modo offline; implementação do interruptor online/offline, contas locais e sincronização; melhoria da interface; correcção da validação de datas; realização de testes funcionais; actualização da documentação; criação de Issues; submissão dos PRs #48 e #49; revisão e aprovação do PR #55. |
+| Orlando Cumandala | Configuração inicial do projecto e trabalho na autenticação; preparação dos dados fictícios através do PR #51; trabalho na estrutura da base de dados e dados iniciais através do PR #52; implementação de filtros e pesquisa rápida de alunos através do PR #53; revisão e aprovação dos PRs #48 e #49. |
+| Augusto Nangayafina | Membro da equipa de desenvolvimento, integrado nas actividades e responsabilidades definidas para a Sprint. |
 
-**Interpretação:** [ ]
+## 9. Estado das Issues e Pull Requests
+
+De acordo com o registo consultado no GitHub, foram apresentados os seguintes indicadores:
+
+- **Issues fechadas:** 16
+- **Issues abertas:** 5
+- **Issues activas:** 5
+
+### Pull Requests relevantes
+
+| Pull Request | Descrição | Estado/actividade |
+|---|---|---|
+| #48 | Implementação do modo offline | Submetido por Sabino e revisto por Orlando |
+| #49 | Alterações e melhorias no projecto | Submetido por Sabino e revisto por Orlando |
+| #51 | Preparação de dados fictícios para demonstração | Submetido por Orlando |
+| #52 | Estrutura da base de dados e dados iniciais | Submetido por Orlando |
+| #53 | Filtros e pesquisa rápida de alunos | Submetido por Orlando |
+| #55 | Alterações submetidas por Orlando | Revisto e aprovado por Sabino |
+
+## 10. Conclusão da Sprint 5
+
+A Sprint 5 representou um avanço importante no desenvolvimento da Caderneta Digital do Coordenador de Turno. Foi possível implementar funcionalidades essenciais, melhorar a interface, corrigir problemas identificados e preparar dados fictícios para demonstração.
+
+A colaboração entre os membros da equipa e a utilização do GitHub permitiram acompanhar o desenvolvimento, organizar as tarefas e rever as alterações realizadas.
+
+Apesar dos resultados alcançados, ainda existem melhorias e tarefas por concluir, principalmente relacionadas com a segurança da base de dados, os testes manuais, a interface e a estabilidade da sincronização.
+
+A equipa pretende utilizar os resultados e as dificuldades identificadas nesta Sprint como base para o planeamento e execução da próxima Sprint.
