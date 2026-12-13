@@ -91,7 +91,7 @@ export default function Home() {
         <div className="estado" role="status">
           <b className={modo === 'online' && online ? '' : 'off'}>{modo === 'offline' ? 'Só offline' : online ? 'Online' : 'Sem rede'}</b>
           {pendentes > 0 && ` (${pendentes} por ${modo === 'offline' ? 'sincronizar' : 'enviar'})`}{' '}
-          <button className="s" onClick={trocarModo}>Passar para {modo === 'online' ? 'offline' : 'online'}</button>{' '}
+
           <button className="s" onClick={sair}>Sair</button>
         </div>
       </header>
