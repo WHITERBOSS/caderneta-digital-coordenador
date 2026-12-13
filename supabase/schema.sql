@@ -10,11 +10,11 @@ create table if not exists curso (
   area text not null
 );
 create table turma (
-  id uuid primary key, nome text not null, curso text, classe text, turno text,
+  id uuid primary key, nome text not null unique, curso text, classe text, turno text,
   updated_at timestamptz not null default now()
 );
 create table aluno (
-  id uuid primary key, turma_id uuid references turma(id), numero_processo text not null,
+  id uuid primary key, turma_id uuid references turma(id), numero_processo text not null unique,
   nome text not null, data_nascimento date, updated_at timestamptz not null default now()
 );
 create table ocorrencia (
