@@ -34,7 +34,11 @@ begin new.updated_at = now(); return new; end $$;
 create function meu_perfil() returns text language sql stable security definer set search_path = public as $$
   select perfil from perfil where id = auth.uid() $$;
 
+-- Cada novo utilizador nasce como 'coordenador'. Para criar admin/direcao:
+
+
 -- A primeira conta criada é 'admin'; as seguintes nascem 'coordenador'. Para mudar:
+
 -- update perfil set perfil = 'direcao' where id = '<uuid>';
 create function novo_utilizador() returns trigger language plpgsql security definer set search_path = public as $$
 begin
