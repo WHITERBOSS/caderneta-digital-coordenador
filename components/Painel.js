@@ -6,6 +6,10 @@ import Icone from './Icone';
 
 const ESTADOS = [['cumprida', 'Cumpridas', '#0b3fc4'], ['em_cumprimento', 'Em cumprimento', '#1a6dff'], ['pendente', 'Pendentes', '#38a1ff']];
 const dia = (d) => d.toLocaleDateString('pt-PT', { day: '2-digit', month: 'short' });
+const dataMs = (o) => {
+  const t = Date.parse(o.data_ocorrencia || o.updated_at || '');
+  return Number.isNaN(t) ? 0 : t;
+};
 
 export default function Painel() {
   const tabela = (t) => useLiveQuery(() => db[t].toArray(), []) || [];
@@ -16,7 +20,7 @@ export default function Painel() {
   const agora = Date.now(), semana = 7 * 864e5;
   const semanas = Array.from({ length: 7 }, (_, i) => {
     const ini = agora - (7 - i) * semana;
-    return { r: dia(new Date(ini + 864e5)), n: ocs.filter((o) => { const t = Date.parse(o.data_ocorrencia); return t > ini && t <= ini + semana; }).length };
+    return { r: dia(new Date(ini + 864e5)), n: ocs.filter((o) => { const t = dataMs(o); return t > ini && t <= ini + semana; }).length };
   });
   const max = Math.max(4, ...semanas.map((s) => s.n));
   const pts = semanas.map((s, i) => [34 + i * 61, 150 - (s.n / max) * 135]);
@@ -28,7 +32,7 @@ export default function Painel() {
   }).sort((a, b) => b.n - a.n).slice(0, 4);
 
   const daTurma = ms.filter((m) => !turma || alunos.find((a) => a.id === m.aluno_id)?.turma_id === turma);
-  const ultimas = [...ocs].sort((a, b) => Date.parse(b.data_ocorrencia) - Date.parse(a.data_ocorrencia)).slice(0, 4);
+  const ultimas = [...ocs].sort((a, b) => dataMs(b) - dataMs(a)).slice(0, 4);
 
   return (
     <>
@@ -65,7 +69,7 @@ export default function Painel() {
         <section className="cartao"><h2>Últimas ocorrências</h2>
           {!ultimas.length ? <p className="vazio">Ainda não há ocorrências registadas.</p> : <ul className="l">{ultimas.map((o) => {
             const nomes = jn.filter((j) => j.ocorrencia_id === o.id).map((j) => alunos.find((a) => a.id === j.aluno_id)?.nome).filter(Boolean);
-            return <li key={o.id} className="linha"><span className="av">{(nomes[0] || '?')[0]}</span><div><h3>{nomes.join(', ') || '—'}</h3><span className="meta">{o.titulo}</span></div><span className="meta fim">{dia(new Date(o.data_ocorrencia))}</span></li>;
+            return <li key={o.id} className="linha"><span className="av">{(nomes[0] || '?')[0]}</span><div><h3>{nomes.join(', ') || '—'}</h3><span className="meta">{o.titulo}</span></div><span className="meta fim">{dataMs(o) ? dia(new Date(dataMs(o))) : '—'}</span></li>;
           })}</ul>}
         </section>
       </div>
