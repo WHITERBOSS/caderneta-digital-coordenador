@@ -90,7 +90,9 @@ Durante esta Sprint, o Sabino também participou directamente no desenvolvimento
 - Orlando melhorou a pesquisa nas listas, que passa a ignorar maiúsculas, acentos e caracteres especiais.
 - Orlando corrigiu as permissões da base de dados (erro 403 `permission denied`) e actualizou o `schema.sql`, o `seed.sql` (agora com data e local nas ocorrências) e o `modelo-de-dados.md`.
 - Orlando usou o assistente de IA Claude, da Anthropic, como apoio no diagnóstico do erro 403 do Supabase, nas políticas de segurança (RLS), na revisão do `schema.sql` e do `seed.sql` e nos comandos Git e mensagens dos commits. As soluções foram revistas e adaptadas por ele.
- - Orlando actualizou o `modelo-de-dados.md`: a entidade UTILIZADOR passou a PERFIL (a palavra-passe e o e-mail ficam no Supabase Auth, por isso deixou de existir `senha_hash`), os identificadores passaram de inteiro a UUID, foi acrescentada a tabela CURSO e o perfil `inativo`, e as entidades planeadas e ainda não implementadas (encarregados e reuniões) .
+ - Orlando actualizou o `modelo-de-dados.md`: a entidade UTILIZADOR passou a PERFIL (a palavra-passe e o e-mail ficam no Supabase Auth, por isso deixou de existir `senha_hash`), os identificadores passaram de inteiro a UUID, foi acrescentada a tabela CURSO e o perfil `inativo`, alteração feita : apenas  modo online dísponivel.
+
+
 **Impedimentos:** Não foram registados impedimentos relevantes.
 
 
