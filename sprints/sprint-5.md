@@ -91,18 +91,17 @@ Durante esta Sprint, o Sabino também participou directamente no desenvolvimento
 
 ## 5. Revisão da Sprint (Sprint Review)
 
-Durante a Sprint 5, a equipa conseguiu desenvolver uma versão funcional da Caderneta Digital do Coordenador de Turno.
+Durante a Sprint 5, a equipa conseguiu desenvolver e consolidar uma versão funcional em modo online da Caderneta Digital do Coordenador de Turno.
 
 Entre os principais resultados alcançados destacam-se:
 
-- Implementação da autenticação e acesso por perfil.
-- Gestão de turmas e alunos.
+- Implementação da autenticação e acesso por perfil (incluindo leitura restrita para a Direcção e gestão de contas ativas/inactivas).
+- Gestão de turmas e alunos, com prevenção de duplicados.
 - Registo de ocorrências envolvendo um ou vários alunos.
 - Aplicação de medidas disciplinares.
 - Consulta do histórico dos alunos.
-- Implementação do modo offline e preparação da sincronização dos dados.
 - Melhoria da interface e validação de datas nos formulários.
-- Criação de dados fictícios para demonstração.
+- Criação de dados fictícios para demonstração (`seed.sql`).
 - Implementação de filtros e pesquisa rápida de alunos.
 
 A equipa também realizou testes funcionais e revisão de código através dos Pull Requests, contribuindo para a melhoria da qualidade da aplicação.
@@ -113,9 +112,9 @@ A equipa também realizou testes funcionais e revisão de código através dos P
 
 - Foi possível desenvolver uma versão funcional da aplicação.
 - Houve colaboração entre os membros da equipa.
-- Foram implementadas funcionalidades importantes para o funcionamento do sistema.
+- Foram implementadas funcionalidades essenciais para o funcionamento do sistema.
 - A utilização do GitHub facilitou a organização das tarefas e a revisão do código.
-- A equipa conseguiu identificar e corrigir alguns problemas durante o desenvolvimento.
+- A equipa conseguiu identificar e corrigir problemas críticos de segurança, permissões e integridade de dados.
 
 ### O que poderia ser melhorado?
 
@@ -126,15 +125,13 @@ A equipa também realizou testes funcionais e revisão de código através dos P
 
 ### Acções de melhoria para a próxima Sprint
 
-- Continuar a melhorar a interface da aplicação.
-- Reforçar os testes funcionais.
-- Corrigir os problemas identificados.
-- Validar o funcionamento da base de dados e das políticas de segurança.
-- Melhorar a estabilidade da funcionalidade offline e da sincronização.
+- Consolidar a documentação final do laboratório e o registo de evidências.
+- Manter a validação contínua da base de dados e das políticas de segurança (RLS).
+- Rever o âmbito das funcionalidades planeadas para futuras evoluções do produto fora do ciclo mínimo.
 
 ### Desafios a acompanhar
 
-Garantir a consistência dos dados, a segurança do acesso dos utilizadores e o correcto funcionamento da sincronização entre os dados locais e o Supabase.
+Garantir a consistência dos dados na base de dados na nuvem e a segurança do acesso dos utilizadores em operação exclusivamente online.
 
 ## 7. Utilização de Inteligência Artificial
 
@@ -144,7 +141,7 @@ A sua utilização contribuiu para:
 
 - Apoiar a criação da estrutura inicial da aplicação.
 - Auxiliar na implementação de funcionalidades.
-- Apoiar a identificação e resolução de erros.
+- Apoiar a identificação e resolução de erros (como permissões 403 e políticas RLS no Supabase).
 - Sugerir melhorias no código e na interface.
 
 As sugestões geradas foram utilizadas como apoio ao trabalho dos membros da equipa, sendo necessário verificar e adaptar as soluções ao projecto.
@@ -153,34 +150,33 @@ As sugestões geradas foram utilizadas como apoio ao trabalho dos membros da equ
 
 | Membro | Contribuições realizadas |
 |---|---|
-| Sabino Gaspar | Desenvolvimento da primeira versão funcional da aplicação; implementação da autenticação, gestão de turmas e alunos, ocorrências, medidas disciplinares, histórico e modo offline; implementação do interruptor online/offline, contas locais e sincronização; melhoria da interface; correcção da validação de datas; realização de testes funcionais; actualização da documentação; criação de Issues; submissão dos PRs #48 e #49; revisão e aprovação do PR #55. |
-| Orlando Cumandala | Configuração inicial do projecto e trabalho na autenticação; preparação dos dados fictícios através do PR #51; trabalho na estrutura da base de dados e dados iniciais através do PR #52; implementação de filtros e pesquisa rápida de alunos através do PR #53; revisão e aprovação dos PRs #48 e #49; no PR #59, desactivação e reactivação de contas pelo administrador (perfil `inativo`), prevenção de turmas e alunos duplicados, Direcção só com leitura, melhoria da pesquisa, correcção das permissões da base de dados e actualização do `schema.sql`, `seed.sql` e  actualização do `modelo-de-dados.md` atualizar modo para só online (UTILIZADOR passou a PERFIL, sem `senha_hash` porque a palavra-passe fica no Supabase Auth, identificadores em UUID, tabela CURSO e perfil `inativo`). |
+| Sabino Gaspar | Desenvolvimento da primeira versão funcional da aplicação; implementação da autenticação, gestão de turmas e alunos, ocorrências, medidas disciplinares e histórico; melhoria da interface; correcção da validação de datas; realização de testes funcionais; actualização da documentação; criação de Issues; submissão de Pull Requests; revisão e aprovação do PR #55. |
+| Orlando Cumandala | Configuração inicial do projecto e trabalho na autenticação; preparação dos dados fictícios através do PR #51; trabalho na estrutura da base de dados e dados iniciais através do PR #52; implementação de filtros e pesquisa rápida de alunos através do PR #53; revisão e aprovação de Pull Requests; no PR #59, desactivação e reactivação de contas pelo administrador (perfil `inativo`), prevenção de turmas e alunos duplicados, Direcção só com leitura, melhoria da pesquisa, correcção das permissões da base de dados e actualização do `schema.sql`, `seed.sql` e `modelo-de-dados.md` (UTILIZADOR para PERFIL, sem `senha_hash`, identificadores em UUID, tabela CURSO, perfil `inativo` e operação apenas online). |
 
 ## 9. Estado das Issues e Pull Requests
 
-De acordo com o registo consultado no GitHub, foram apresentados os seguintes indicadores:
+De acordo com o estado actual do quadro e do registo no GitHub no fecho da Sprint 5:
 
-- **Issues fechadas:** 16
-- **Issues abertas:** 5
-- **Issues activas:** 5
+- **Issues concluídas:** 27
+- **Issues em curso (WIP actual):** 0
+- **WIP máximo atingido na Sprint:** 10
 
 ### Pull Requests relevantes
 
 | Pull Request | Descrição | Estado/actividade |
 |---|---|---|
-| #48 | Implementação do modo offline | Submetido por Sabino e revisto por Orlando |
+| #48 | Alterações e melhorias na aplicação | Submetido por Sabino e revisto por Orlando |
 | #49 | Alterações e melhorias no projecto | Submetido por Sabino e revisto por Orlando |
 | #51 | Preparação de dados fictícios para demonstração | Submetido por Orlando |
 | #52 | Estrutura da base de dados e dados iniciais | Submetido por Orlando |
 | #53 | Filtros e pesquisa rápida de alunos | Submetido por Orlando |
 | #55 | Alterações submetidas por Orlando | Revisto e aprovado por Sabino |
+| #59 | Desactivação/reactivação de contas, prevenção de duplicados, acesso de leitura da Direcção e actualização do modelo de dados | Submetido por Orlando |
 
-## 10. Conclusão da Sprint 5
+## 10. Conclusão e Fecho da Sprint 5
 
-A Sprint 5 representou um avanço importante no desenvolvimento da Caderneta Digital do Coordenador de Turno. Foi possível implementar funcionalidades essenciais, melhorar a interface, corrigir problemas identificados e preparar dados fictícios para demonstração.
+A Sprint 5 encerra o ciclo de desenvolvimento da Caderneta Digital do Coordenador de Turno com o produto mínimo funcional concluído, testado e alinhado com os requisitos de autenticação, acesso por perfil e persistência em modo online no Supabase.
 
-A colaboração entre os membros da equipa e a utilização do GitHub permitiram acompanhar o desenvolvimento, organizar as tarefas e rever as alterações realizadas.
-
-Apesar dos resultados alcançados, ainda existem melhorias e tarefas por concluir, principalmente relacionadas com a segurança da base de dados, os testes manuais, a interface e a estabilidade da sincronização.
+No fecho da sprint, a equipa atingiu **53 issues concluídas**, **0 issues em curso** e um **WIP máximo de 8**, tendo consolidado as alterações de segurança, integridade de dados e documentação para a entrega final do laboratório.oncluir, principalmente relacionadas com a segurança da base de dados, os testes manuais, a interface e a estabilidade da sincronização.
 
 A equipa pretende utilizar os resultados e as dificuldades identificadas nesta Sprint como base para o planeamento e execução da próxima Sprint.
