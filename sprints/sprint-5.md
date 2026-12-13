@@ -78,13 +78,22 @@ Durante esta Sprint, o Sabino também participou directamente no desenvolvimento
 ### Dia 4 — 13/12/2026
 
 **Actividades de encerramento e registo:**
-
+ 
 - Organização e actualização do registo das actividades realizadas durante a Sprint.
 - Consolidação das contribuições dos membros da equipa.
 - Preparação da revisão e retrospectiva da Sprint 5.
 - Verificação das Issues e dos Pull Requests associados ao trabalho desenvolvido.
-
+- Orlando submeteu o Pull Request #59 (`feat/desactivar-contas`, 14 commits), com `Closes #42` e `Closes #43`, e pediu a revisão ao Sabino.
+- Orlando actualizou o painel do administrador: o administrador passa a desactivar e reactivar contas (perfil `inativo`), online e offline. Uma conta inactiva não consegue entrar e é desligada na sincronização seguinte, e o login mostra a mensagem de conta desactivada.
+- Orlando tratou os duplicados: turmas com o mesmo nome e alunos com o mesmo número de processo deixam de ser aceites, na aplicação e na base de dados (restrições `unique`), e aparece uma mensagem ao guardar.
+- Orlando confirmou que a Direcção tem apenas poder de leitura, protegido na aplicação e no Supabase (RLS).
+- Orlando melhorou a pesquisa nas listas, que passa a ignorar maiúsculas, acentos e caracteres especiais.
+- Orlando corrigiu as permissões da base de dados (erro 403 `permission denied`) e actualizou o `schema.sql`, o `seed.sql` (agora com data e local nas ocorrências) e o `modelo-de-dados.md`.
+- Orlando usou o assistente de IA Claude, da Anthropic, como apoio no diagnóstico do erro 403 do Supabase, nas políticas de segurança (RLS), na revisão do `schema.sql` e do `seed.sql` e nos comandos Git e mensagens dos commits. As soluções foram revistas e adaptadas por ele.
+ - Orlando actualizou o `modelo-de-dados.md`: a entidade UTILIZADOR passou a PERFIL (a palavra-passe e o e-mail ficam no Supabase Auth, por isso deixou de existir `senha_hash`), os identificadores passaram de inteiro a UUID, foi acrescentada a tabela CURSO e o perfil `inativo`, e as entidades planeadas e ainda não implementadas (encarregados e reuniões) .
 **Impedimentos:** Não foram registados impedimentos relevantes.
+
+
 
 ## 5. Revisão da Sprint (Sprint Review)
 
@@ -147,11 +156,11 @@ A sua utilização contribuiu para:
 As sugestões geradas foram utilizadas como apoio ao trabalho dos membros da equipa, sendo necessário verificar e adaptar as soluções ao projecto.
 
 ## 8. Contribuições individuais
-
 | Membro | Contribuições realizadas |
 |---|---|
 | Sabino Gaspar | Desenvolvimento da primeira versão funcional da aplicação; implementação da autenticação, gestão de turmas e alunos, ocorrências, medidas disciplinares, histórico e modo offline; implementação do interruptor online/offline, contas locais e sincronização; melhoria da interface; correcção da validação de datas; realização de testes funcionais; actualização da documentação; criação de Issues; submissão dos PRs #48 e #49; revisão e aprovação do PR #55. |
-| Orlando Cumandala | Configuração inicial do projecto e trabalho na autenticação; preparação dos dados fictícios através do PR #51; trabalho na estrutura da base de dados e dados iniciais através do PR #52; implementação de filtros e pesquisa rápida de alunos através do PR #53; revisão e aprovação dos PRs #48 e #49. |
+| Orlando Cumandala | Configuração inicial do projecto e trabalho na autenticação; preparação dos dados fictícios através do PR #51; trabalho na estrutura da base de dados e dados iniciais através do PR #52; implementação de filtros e pesquisa rápida de alunos através do PR #53; revisão e aprovação dos PRs #48 e #49; no PR #59, desactivação e reactivação de contas pelo administrador (perfil `inativo`), prevenção de turmas e alunos duplicados, Direcção só com leitura, melhoria da pesquisa, correcção das permissões da base de dados e actualização do `schema.sql`, `seed.sql` e  actualização do `modelo-de-dados.md` (UTILIZADOR passou a PERFIL, sem `senha_hash` porque a palavra-passe fica no Supabase Auth, identificadores em UUID, tabela CURSO e perfil `inativo`). |
+
 | Augusto Nangayafina | Membro da equipa de desenvolvimento, integrado nas actividades e responsabilidades definidas para a Sprint. |
 
 ## 9. Estado das Issues e Pull Requests
@@ -172,6 +181,8 @@ De acordo com o registo consultado no GitHub, foram apresentados os seguintes in
 | #52 | Estrutura da base de dados e dados iniciais | Submetido por Orlando |
 | #53 | Filtros e pesquisa rápida de alunos | Submetido por Orlando |
 | #55 | Alterações submetidas por Orlando | Revisto e aprovado por Sabino |
+| #59 | Desactivar contas, duplicados, Direcção só leitura e melhoria da pesquisa (`Closes #42`, `Closes #43`) alteração no modelo de | Submetido por Orlando, revisão pedida ao Sabino |
+
 
 ## 10. Conclusão da Sprint 5
 
